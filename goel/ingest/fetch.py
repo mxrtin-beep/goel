@@ -1,0 +1,198 @@
+"""
+Polite HTTP fetch helper for ingest adapters that talk to a real source
+over the network.
+
+Every adapter that hits the network goes through PoliteFetcher rather than
+calling urllib/requests directly. It's what separates "a tool that respects
+a site's terms and a site's server" from "a scraper that gets Goel's IP
+banned and this project a bad name" — most of the sources this project
+cares about are small nonprofits, volunteer projects, or government sites
+with modest infrastructure, not big tech APIs built to absorb bot traffic.
+
+Three rules, enforced in code rather than left as a comment someone can
+skip under deadline pressure:
+
+1. Only hosts explicitly listed in ALLOWED_HOSTS may be fetched at all.
+   Adding one means opening this file and writing down *why* it's
+   permitted (confirmed terms of use, an API meant for this, a signed
+   data-sharing agreement) — that paper trail is the point. ALLOWED_HOSTS
+   ships empty: nobody has confirmed terms for a specific source from
+   inside this codebase yet, so nothing is enabled by default. See the
+   commented example below for the shape a real entry takes.
+2. robots.txt is fetched once per host and checked before every request.
+   A disallowed path raises RobotsDisallowed instead of being fetched.
+3. A minimum delay is enforced between requests to the same host.
+
+Uses only the standard library (urllib) so the project doesn't take on an
+HTTP client dependency just for this.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+from urllib.parse import urlparse
+from urllib.robotparser import RobotFileParser
+
+# Hostname -> short note on why it's permitted. Empty by default; see the
+# module docstring. Example (do not uncomment without actually confirming
+# the cited basis is still true):
+#
+# ALLOWED_HOSTS = {
+#     "datacatalog.cookcountyil.gov": (
+#         "Public Socrata open-data portal; the Medical Examiner Case "
+#         "Archive dataset is published there specifically for API "
+#         "consumption. Verify the resource id and field names are still "
+#         "current before relying on this."
+#     ),
+# }
+ALLOWED_HOSTS: dict[str, str] = {}
+
+#: Identifies this project and gives a real place to complain if a host
+#: operator wants Goel's traffic to stop.
+DEFAULT_USER_AGENT = (
+    "GoelBot/0.1 (+https://github.com/mxrtin-beep/goel; "
+    "missing/unidentified-person record aggregation for human-reviewed "
+    "identity-match leads; polite, rate-limited, robots.txt-respecting)"
+)
+
+DEFAULT_MIN_DELAY_SECONDS = 5.0
+
+
+class HostNotAllowed(Exception):
+    """Raised when a URL's host isn't in ALLOWED_HOSTS."""
+
+
+class RobotsDisallowed(Exception):
+    """Raised when robots.txt disallows fetching this URL for our UA."""
+
+
+class FetchError(Exception):
+    """Raised after retries are exhausted on a transient failure. Carries
+    http_status when the failure was an HTTP error response (None for a
+    network-level failure)."""
+
+    def __init__(self, message: str, http_status: int | None = None):
+        super().__init__(message)
+        self.http_status = http_status
+
+
+@dataclass
+class PoliteFetcher:
+    user_agent: str = DEFAULT_USER_AGENT
+    min_delay_seconds: float = DEFAULT_MIN_DELAY_SECONDS
+    timeout_seconds: float = 20.0
+    max_retries: int = 2
+    cache_dir: Path | None = None
+    allowed_hosts: dict[str, str] = field(default_factory=lambda: dict(ALLOWED_HOSTS))
+
+    _robots_cache: dict[str, RobotFileParser] = field(default_factory=dict, repr=False)
+    _last_request_at: dict[str, float] = field(default_factory=dict, repr=False)
+
+    def get(self, url: str) -> bytes:
+        """Fetch a URL, enforcing host allowlisting, robots.txt, rate
+        limiting, an on-disk cache (if cache_dir is set), and retries with
+        backoff on transient (network/5xx) errors. Raises HostNotAllowed or
+        RobotsDisallowed rather than fetching when either check fails —
+        these are not retryable conditions."""
+        host = urlparse(url).netloc
+        self._check_allowed(url, host)
+        self._check_robots(url, host)
+
+        cached = self._read_cache(url)
+        if cached is not None:
+            return cached
+
+        self._respect_rate_limit(host)
+        body = self._fetch_with_retries(url)
+        self._write_cache(url, body)
+        return body
+
+    # -- allowlist -----------------------------------------------------
+
+    def _check_allowed(self, url: str, host: str) -> None:
+        if host not in self.allowed_hosts:
+            raise HostNotAllowed(
+                f"{host!r} is not in ALLOWED_HOSTS for {url!r}. Add it to "
+                "goel/ingest/fetch.py with a note on why it's permitted "
+                "before fetching from a new source."
+            )
+
+    # -- robots.txt ------------------------------------------------------
+
+    def _check_robots(self, url: str, host: str) -> None:
+        parser = self._robots_cache.get(host)
+        if parser is None:
+            parser = RobotFileParser()
+            robots_url = f"{urlparse(url).scheme}://{host}/robots.txt"
+            try:
+                body = self._fetch_with_retries(robots_url)
+                parser.parse(body.decode("utf-8", errors="replace").splitlines())
+            except FetchError as e:
+                if e.http_status is not None and e.http_status < 500:
+                    # No robots.txt at all (404) or another 4xx: standard
+                    # crawler convention is "no restrictions stated", not
+                    # "deny everything". parse([]) = allow all.
+                    parser.parse([])
+                else:
+                    # 5xx, or unreachable over the network: can't tell
+                    # what's wanted. Fail closed rather than guess.
+                    parser.parse(["User-agent: *", "Disallow: /"])
+            self._robots_cache[host] = parser
+
+        if not parser.can_fetch(self.user_agent, url):
+            raise RobotsDisallowed(f"robots.txt disallows fetching {url!r} for {self.user_agent!r}")
+
+    # -- rate limiting -----------------------------------------------------
+
+    def _respect_rate_limit(self, host: str) -> None:
+        last = self._last_request_at.get(host)
+        if last is not None:
+            elapsed = time.monotonic() - last
+            remaining = self.min_delay_seconds - elapsed
+            if remaining > 0:
+                time.sleep(remaining)
+        self._last_request_at[host] = time.monotonic()
+
+    # -- actual request + retries -----------------------------------------
+
+    def _fetch_with_retries(self, url: str) -> bytes:
+        attempt = 0
+        while True:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": self.user_agent})
+                with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+                    return resp.read()
+            except urllib.error.HTTPError as e:
+                # 4xx is not a "try again" situation — could be a block.
+                if e.code < 500 or attempt >= self.max_retries:
+                    raise FetchError(f"HTTP {e.code} fetching {url!r}", http_status=e.code) from e
+            except (urllib.error.URLError, TimeoutError) as e:
+                if attempt >= self.max_retries:
+                    raise FetchError(f"failed to fetch {url!r}: {e}") from e
+            attempt += 1
+            time.sleep(2 ** attempt)
+
+    # -- on-disk cache (optional) ------------------------------------------
+
+    def _cache_path(self, url: str) -> Path | None:
+        if self.cache_dir is None:
+            return None
+        digest = hashlib.sha256(url.encode()).hexdigest()
+        return self.cache_dir / f"{digest}.bin"
+
+    def _read_cache(self, url: str) -> bytes | None:
+        path = self._cache_path(url)
+        if path is not None and path.exists():
+            return path.read_bytes()
+        return None
+
+    def _write_cache(self, url: str, body: bytes) -> None:
+        path = self._cache_path(url)
+        if path is not None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(body)

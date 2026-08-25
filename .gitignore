@@ -1,4 +1,26 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-reports/*.md
+
+# reports/*.md is intentionally NOT ignored in v2: the daily workflow
+# commits them so there's a reviewable git history of findings (the
+# README's stated goal — see "Produce a public, reviewable artifact").
+# Local ad-hoc runs will show these as modified; that's expected, not a
+# bug — discard with `git checkout -- reports/` if you don't want to keep
+# a local experiment.
+
+# sqlite temp files (never the .db itself — that IS the tracked database)
+*.db-journal
+*.db-wal
+*.db-shm
+
+# raw case-data exports a human dropped in for ingestion: real source data
+# usually shouldn't be committed verbatim without checking that source's
+# own redistribution terms, even though the normalized/matched output in
+# data/goel.db and reports/ is meant to be committed. See
+# data/manual_exports/README.md.
+data/manual_exports/*.json
+data/manual_exports/*.csv
+
+# local HTTP cache for goel.ingest.fetch.PoliteFetcher
+.goel_fetch_cache/

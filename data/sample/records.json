@@ -2,6 +2,7 @@
   {
     "case_id": "MP-0001",
     "type": "missing",
+    "name": "Sam Traveler",
     "sex": "male",
     "age_min": 24,
     "age_max": 30,
@@ -48,6 +49,7 @@
   {
     "case_id": "MP-0002",
     "type": "missing",
+    "name": "Pat Wandering",
     "sex": "female",
     "age_min": 40,
     "age_max": 50,
@@ -78,5 +80,20 @@
     "narrative": "Skeletal remains found by hikers.",
     "photo_urls": [],
     "source_url": "https://example.org/namus/up-9002"
+  },
+  {
+    "case_id": "UCP-0001",
+    "type": "unclaimed",
+    "name": "Robert Kowalski",
+    "sex": "male",
+    "age_min": 70,
+    "age_max": 70,
+    "race_ethnicity": "White",
+    "event_date": "2018-11-02",
+    "state": "OH",
+    "county": "Franklin",
+    "narrative": "Identity established via fingerprints; no next-of-kin has come forward to claim remains.",
+    "photo_urls": [],
+    "source_url": "https://example.org/namus/ucp-0001"
   }
 ]

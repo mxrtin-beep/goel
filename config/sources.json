@@ -1,0 +1,35 @@
+{
+  "manual_exports_dir": "data/manual_exports",
+  "min_score": 0.5,
+  "top_n": 50,
+
+  "_readme": "Sources below are templates, disabled by default. Turning one on means: (1) verifying its terms of use / robots.txt allow this kind of automated access — this repo does not certify that for you, (2) adding its host to goel/ingest/fetch.py's ALLOWED_HOSTS with a written reason, (3) verifying field_map still matches the live response shape, (4) setting enabled: true here. See README.md's 'Turning on a real source' section.",
+
+  "sources": [
+    {
+      "name": "cook_county_me_unidentified",
+      "kind": "open_feed_json",
+      "enabled": false,
+      "notes": "Cook County (IL) Medical Examiner Case Archive, published on the county's Socrata open-data portal — a public government dataset explicitly meant for API access, so this is the most promising 'safe by design' candidate found during research. NOT YET VERIFIED: this session's network access was restricted to WebSearch only (no direct fetch), so the resource id, exact field names, and current dataset scope (does it include 'unidentified' status specifically, or all cases?) below are best-effort from search results, not confirmed against the live endpoint. Verify at datacatalog.cookcountyil.gov before enabling.",
+      "url": "https://datacatalog.cookcountyil.gov/resource/y8dh-5w5c.json",
+      "record_type": "unidentified",
+      "field_map": {
+        "case_id": "case_number",
+        "sex": "gender",
+        "race_ethnicity": "race",
+        "event_date": "date_found",
+        "location_text": "incident_location",
+        "narrative": "primary_cause"
+      }
+    },
+    {
+      "name": "namus",
+      "kind": "open_feed_json",
+      "enabled": false,
+      "notes": "NamUs (namus.gov) is the national clearinghouse this project cares most about, and is searchable by the public on its website — but bulk/automated access is explicitly restricted to a 'trusted external client' data-import program requiring a sponsored account and a server-to-server agreement with NamUs/OJP (per namus.nij.ojp.gov/dashboards/data-imports, as of research done 2026-08). No self-serve API exists to configure here. To use NamUs data: (a) request the official data-import partnership, and once/if granted, add an adapter using those credentials, or (b) use a permitted manual export (a saved search you're allowed to export) via data/manual_exports/ — no code changes needed for that path.",
+      "url": null,
+      "record_type": "unidentified",
+      "field_map": {}
+    }
+  ]
+}

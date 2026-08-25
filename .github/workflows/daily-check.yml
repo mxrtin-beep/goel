@@ -1,0 +1,53 @@
+name: Daily missing/unidentified-persons check
+
+# Runs goel.cli daily: pulls every enabled source (see config/sources.json
+# — none are enabled by default, see README's "Turning on a real source"),
+# upserts into the tracked SQLite DB, re-scores candidates, and commits
+# reports/*.md + data/goel.db when something changed. That commit is what
+# "runs a quick check every day or so to find new info" actually means
+# here: a real, timestamped, git-diffable record of what's new.
+#
+# Safe to leave running with zero sources enabled — it just confirms the
+# pipeline still runs and produces an unchanged/empty report.
+
+on:
+  schedule:
+    # 13:17 UTC daily. Off the hour on purpose (avoids the :00 stampede
+    # every scheduled Action piles onto); the exact time doesn't matter,
+    # only that it's roughly daily. Edit freely.
+    - cron: "17 13 * * *"
+  workflow_dispatch: {} # manual "run now" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: goel-daily-check
+  cancel-in-progress: false
+
+jobs:
+  daily-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Run daily ingest + match
+        run: python -m goel.cli daily --db data/goel.db
+
+      - name: Commit updated database + reports if anything changed
+        run: |
+          git config user.name "goel-bot"
+          git config user.email "goel-bot@users.noreply.github.com"
+          git add data/goel.db reports/
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Daily check: $(date -u +%Y-%m-%d)"
+            git push
+          fi
