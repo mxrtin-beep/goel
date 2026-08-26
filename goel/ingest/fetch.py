@@ -44,10 +44,12 @@ from urllib.robotparser import RobotFileParser
 #
 # ALLOWED_HOSTS = {
 #     "datacatalog.cookcountyil.gov": (
-#         "Public Socrata open-data portal; the Medical Examiner Case "
-#         "Archive dataset is published there specifically for API "
-#         "consumption. Verify the resource id and field names are still "
-#         "current before relying on this."
+#         "Public Socrata open-data portal; the Medical Examiner "
+#         "Unidentified/Unclaimed Persons datasets (config/sources.json's "
+#         "cook_county_me_unidentified / cook_county_me_unclaimed) are "
+#         "published there specifically for API consumption. Verify the "
+#         "resource ids and field names are still current before relying "
+#         "on this — see the 'Verify:' curl command in each entry's notes."
 #     ),
 # }
 ALLOWED_HOSTS: dict[str, str] = {}
