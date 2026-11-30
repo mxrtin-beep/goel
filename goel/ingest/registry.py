@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from goel.ingest.base import JsonFileAdapter, SourceAdapter
+from goel.ingest.ca_doj import CaliforniaMissingPersonsAdapter, CaliforniaUnidentifiedAdapter
 from goel.ingest.cook_county import CookCountyUnidentifiedAdapter
 from goel.ingest.csv_file import CsvFileAdapter
 from goel.ingest.fetch import PoliteFetcher
@@ -63,9 +64,26 @@ def _build_oregon_missing_persons(entry: dict, fetcher: PoliteFetcher) -> Oregon
     return OregonMissingPersonsAdapter(**kwargs)
 
 
+def _build_ca_doj_unidentified(entry: dict, fetcher: PoliteFetcher) -> CaliforniaUnidentifiedAdapter:
+    # Deliberately NOT passing the shared `fetcher` through: this host
+    # needs its own 10-second crawl-delay (see ca_doj.py), slower than
+    # the project-wide 5-second default the shared fetcher uses for the
+    # other (JSON API) sources.
+    return CaliforniaUnidentifiedAdapter()
+
+
+def _build_ca_doj_missing(entry: dict, fetcher: PoliteFetcher) -> CaliforniaMissingPersonsAdapter:
+    kwargs = {}
+    if "max_detail_fetches_per_run" in entry:
+        kwargs["max_detail_fetches"] = entry["max_detail_fetches_per_run"]
+    return CaliforniaMissingPersonsAdapter(**kwargs)
+
+
 _KIND_BUILDERS["open_feed_json"] = _build_open_feed_json
 _KIND_BUILDERS["cook_county_me_unidentified"] = _build_cook_county_unidentified
 _KIND_BUILDERS["oregon_missing_persons"] = _build_oregon_missing_persons
+_KIND_BUILDERS["ca_doj_unidentified"] = _build_ca_doj_unidentified
+_KIND_BUILDERS["ca_doj_missing"] = _build_ca_doj_missing
 
 
 @dataclass

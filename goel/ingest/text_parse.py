@@ -17,6 +17,13 @@ import re
 
 _SEX_MAP = {"m": "male", "male": "male", "f": "female", "female": "female"}
 
+# Government pages routinely use typographic punctuation ( '4’”
+# style quotes, en/em dashes) rather than plain ASCII — normalize both
+# before any parsing below sees them, rather than special-casing each
+# source's choice of character.
+_QUOTE_NORMALIZE = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"'})
+_DASH_NORMALIZE = str.maketrans({"–": "-", "—": "-"})
+
 
 def normalize_sex(value: str | None) -> str:
     """Map a source's sex spelling/abbreviation to our enum's values,
@@ -28,9 +35,11 @@ def normalize_sex(value: str | None) -> str:
 
 
 def parse_feet_inches(token: str | None) -> int | None:
-    """"5'4" or "5' 11''" -> total inches. None if unparseable."""
+    """"5'4", "5' 11''", or "4’3”" (typographic quotes) -> total
+    inches. None if unparseable."""
     if not token:
         return None
+    token = token.translate(_QUOTE_NORMALIZE)
     m = re.match(r"\s*(\d+)\s*'\s*(\d+)", token)
     if not m:
         return None
@@ -39,10 +48,11 @@ def parse_feet_inches(token: str | None) -> int | None:
 
 
 def parse_int_range(value: str | None) -> tuple[int | None, int | None]:
-    """"45-60" -> (45, 60); "50" -> (50, 50); blank/unparseable -> (None, None)."""
+    """"45-60" or "45 – 60" (en dash) -> (45, 60); "50" -> (50, 50);
+    blank/unparseable -> (None, None)."""
     if not value:
         return None, None
-    value = value.strip()
+    value = value.translate(_DASH_NORMALIZE).strip()
     if "-" in value:
         lo, hi = value.split("-", 1)
         try:

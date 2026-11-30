@@ -57,6 +57,21 @@ ALLOWED_HOSTS: dict[str, str] = {
         "out to have genuine network access) against the 'Missing Person "
         "View (updated)' dataset; see goel/ingest/oregon.py."
     ),
+    "oag.ca.gov": (
+        "California Department of Justice — Missing and Unidentified "
+        "Persons program. NOT a JSON API: a server-rendered state "
+        "government site, so this is an explicit exception to "
+        "goel/ingest/open_feed.py's 'no page-scraping' default — made for "
+        "this source because robots.txt (checked 2026-11-30) explicitly "
+        "permits /missing/*, this is official content published for "
+        "exactly the purpose this project serves, and the project "
+        "respects this host's own stated 'Crawl-delay: 10' (see "
+        "goel/ingest/ca_doj.py's CA_DOJ_MIN_DELAY_SECONDS, used instead "
+        "of the project-wide 5-second default). Found and verified "
+        "directly by the repo owner (oag.ca.gov/missing/search and "
+        "/missing/featured-unidentified-persons), not via a catalog "
+        "search."
+    ),
 }
 
 #: Identifies this project and gives a real place to complain if a host
