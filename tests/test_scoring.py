@@ -108,6 +108,17 @@ def test_sex_race_and_location_alone_do_not_produce_a_high_score():
     assert result.total_score == 0.0
 
 
+def test_grossly_different_height_disqualifies_the_pair():
+    # Regression test: found via a real end-to-end run — an infant missing
+    # in 1986 (26in/22lb) scored 0.65 against adult skeletal remains
+    # (62-68in) because height is only weighted 0.07, letting
+    # location+sex+date carry a physically impossible pair over threshold.
+    m = make_record(RecordType.MISSING, sex=Sex.MALE, height_in_min=26, height_in_max=26)
+    u = make_record(RecordType.UNIDENTIFIED, sex=Sex.MALE, height_in_min=62, height_in_max=68)
+    result = score_pair(m, u)
+    assert result.total_score == 0.0
+
+
 def test_location_is_the_single_largest_weight():
     from goel.match.scoring import WEIGHTS
 

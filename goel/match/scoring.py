@@ -107,6 +107,18 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
     )
     add("height", height_score, f"height {m.height_in_min}-{m.height_in_max}in vs {u.height_in_min}-{u.height_in_max}in")
 
+    # A gap this large (e.g. a toddler vs an adult) isn't "a mismatch on
+    # one sub-score among several" — it's physically impossible for the
+    # same person, same as a sex mismatch. Caught via a real run: an
+    # infant missing in 1986 (26in, 22lb) scored 0.65 against adult
+    # remains (62-68in) because height is only weighted 0.07 and
+    # location/sex/date carried the rest.
+    HEIGHT_GAP_DISQUALIFY_IN = 12
+    if None not in (m.height_in_min, m.height_in_max, u.height_in_min, u.height_in_max):
+        gap = max(m.height_in_min - u.height_in_max, u.height_in_min - m.height_in_max, 0)
+        if gap > HEIGHT_GAP_DISQUALIFY_IN:
+            return MatchResult(missing, unidentified, 0.0, explanations)
+
     weight_score = _range_overlap_score(m.weight_lb_min, m.weight_lb_max, u.weight_lb_min, u.weight_lb_max)
     add("weight", weight_score, f"weight {m.weight_lb_min}-{m.weight_lb_max}lb vs {u.weight_lb_min}-{u.weight_lb_max}lb")
 
