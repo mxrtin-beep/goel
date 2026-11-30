@@ -88,6 +88,26 @@ def test_cross_state_pair_scores_much_lower_than_an_otherwise_identical_same_sta
     assert diff_state.total_score < 0.65  # below the default min_score threshold on its own
 
 
+def test_sex_race_and_location_alone_do_not_produce_a_high_score():
+    # Regression test: found via a real end-to-end run against CA DOJ data
+    # where most missing-person records aren't enriched with a detail page
+    # yet, so age/height/weight/date are all still unknown. Before this
+    # fix, score_pair normalized by weight actually used, so a pair with
+    # only sex+race+location filled in (all low-cardinality fields that
+    # coincide often on their own — 2 sexes, a handful of race categories,
+    # one state) scored a perfect 1.00, identical to a pair that had
+    # actually been checked against age/height/weight/date and passed.
+    def record(record_type):
+        return PersonRecord(
+            source="test", source_case_id="1", record_type=record_type,
+            physical=PhysicalDescription(sex=Sex.FEMALE, race_ethnicity="White"),
+            event=CaseEvent(state="CA"),
+        )
+
+    result = score_pair(record(RecordType.MISSING), record(RecordType.UNIDENTIFIED))
+    assert result.total_score == 0.0
+
+
 def test_location_is_the_single_largest_weight():
     from goel.match.scoring import WEIGHTS
 

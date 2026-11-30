@@ -148,8 +148,22 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
         add("distinctive_features", s, f"shared terms: {sorted(overlap) or 'none'}")
 
     # Normalize by weight actually used, so missing data doesn't silently
-    # drag the score down — a pair with 3 fields filled in and full
+    # drag the score down — a pair with several fields filled in and full
     # agreement should score close to 1.0, not be capped by weight coverage.
-    total = weighted_sum / weight_used if weight_used > 0 else 0.0
+    # But normalization alone isn't enough: sex/race/location are
+    # low-cardinality fields (2 sexes, a handful of race categories, one
+    # state) that coincide often on their own. A pair where those are the
+    # *only* evidence (e.g. a missing-person record whose detail page
+    # hasn't been enriched yet, so age/height/weight/date are all still
+    # unknown) must not score as if it had been checked against the
+    # discriminating fields and passed — it simply hasn't been checked.
+    # Require real discriminating evidence (age, height, weight, or date)
+    # before the normalized score is trusted at all.
+    discriminating_fields = {"age", "height", "weight", "date"}
+    has_discriminating_evidence = any(e.field in discriminating_fields for e in explanations)
+    if weight_used <= 0 or not has_discriminating_evidence:
+        total = 0.0
+    else:
+        total = weighted_sum / weight_used
 
     return MatchResult(missing, unidentified, total, explanations)
