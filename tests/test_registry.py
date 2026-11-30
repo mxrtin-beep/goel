@@ -56,11 +56,19 @@ def test_load_config_missing_file_returns_empty_defaults(tmp_path):
     assert config == {"manual_exports_dir": "data/manual_exports", "sources": []}
 
 
-def test_shipped_config_has_no_source_enabled_by_default():
-    # The core safety invariant of this project's "no accidental live
-    # scraping" stance, enforced as a test rather than just a comment:
-    # config/sources.json as committed must never flip a source on by
-    # itself. See README's "Turning on a real source".
+def test_every_enabled_source_host_is_allowlisted():
+    # Enabling a source in config and allowlisting its host in fetch.py
+    # are supposed to be the same decision (README's "Turning on a real
+    # source") — this catches the two drifting apart, instead of asserting
+    # nothing is ever enabled (which stopped being true once Cook County's
+    # Unidentified Persons dataset was verified).
+    from urllib.parse import urlparse
+
+    from goel.ingest.fetch import ALLOWED_HOSTS
+
     config = load_config()
-    assert config["sources"], "expected at least the documented template entries"
-    assert all(not s.get("enabled", False) for s in config["sources"])
+    enabled = [s for s in config["sources"] if s.get("enabled")]
+    assert enabled, "expected at least one verified, enabled source"
+    for s in enabled:
+        host = urlparse(s["url"]).netloc
+        assert host in ALLOWED_HOSTS, f"{s['name']} is enabled but {host!r} isn't in fetch.ALLOWED_HOSTS"

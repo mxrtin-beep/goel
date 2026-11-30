@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from goel.ingest.base import JsonFileAdapter, SourceAdapter
+from goel.ingest.cook_county import CookCountyUnidentifiedAdapter
 from goel.ingest.csv_file import CsvFileAdapter
 from goel.ingest.fetch import PoliteFetcher
 from goel.ingest.open_feed import OpenFeedAdapter
@@ -32,7 +33,7 @@ from goel.schema import RecordType
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent.parent / "config" / "sources.json"
 
-_KIND_BUILDERS = {}  # populated below, after OpenFeedAdapter is available
+_KIND_BUILDERS = {}  # populated below, after the adapter classes are available
 
 
 def _build_open_feed_json(entry: dict, fetcher: PoliteFetcher) -> OpenFeedAdapter:
@@ -47,7 +48,15 @@ def _build_open_feed_json(entry: dict, fetcher: PoliteFetcher) -> OpenFeedAdapte
     )
 
 
+def _build_cook_county_unidentified(entry: dict, fetcher: PoliteFetcher) -> CookCountyUnidentifiedAdapter:
+    kwargs = {"fetcher": fetcher}
+    if entry.get("url"):
+        kwargs["url"] = entry["url"]
+    return CookCountyUnidentifiedAdapter(**kwargs)
+
+
 _KIND_BUILDERS["open_feed_json"] = _build_open_feed_json
+_KIND_BUILDERS["cook_county_me_unidentified"] = _build_cook_county_unidentified
 
 
 @dataclass

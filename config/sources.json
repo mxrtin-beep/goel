@@ -8,19 +8,11 @@
   "sources": [
     {
       "name": "cook_county_me_unidentified",
-      "kind": "open_feed_json",
-      "enabled": false,
-      "notes": "Cook County (IL) Medical Examiner 'Unidentified Persons' dataset, published on the county's Socrata open-data portal (a government portal built specifically for API access, so this is the most promising 'safe by design' candidate found during research). Resource id y8dh-5w5c confirmed via search-result URLs (datacatalog.cookcountyil.gov/Health-Human-Services/Medical-Examiner-Unidentified-Persons/y8dh-5w5c) — the id is real. field_map below is NOT verified — best-effort guesses at Socrata/civic-dataset naming conventions, not the confirmed live schema. Verify: curl -s 'https://datacatalog.cookcountyil.gov/resource/y8dh-5w5c.json?$limit=1' | python3 -m json.tool — compare the keys it prints against field_map's right-hand-side values and fix any mismatches before enabling.",
+      "kind": "cook_county_me_unidentified",
+      "enabled": true,
+      "notes": "Cook County (IL) Medical Examiner 'Unidentified Persons' dataset, on the county's Socrata open-data portal. VERIFIED 2026-11-30 with a real fetch (pasted by the repo owner from a browser, not guessed) — see goel/ingest/cook_county.py's module docstring for the confirmed sample response and tests/test_cook_county.py for the fixture. This dataset packs age/height/hair/weight into free-text fields rather than one clean field each, so this adapter is dedicated code (goel.ingest.cook_county.CookCountyUnidentifiedAdapter), not a generic field_map — there's nothing to configure here beyond enabled/disabled.",
       "url": "https://datacatalog.cookcountyil.gov/resource/y8dh-5w5c.json",
-      "record_type": "unidentified",
-      "field_map": {
-        "case_id": "case_number",
-        "sex": "gender",
-        "race_ethnicity": "race",
-        "event_date": "date_found",
-        "location_text": "location_found",
-        "narrative": "description"
-      }
+      "record_type": "unidentified"
     },
     {
       "name": "cook_county_me_unclaimed",

@@ -15,10 +15,9 @@ skip under deadline pressure:
 1. Only hosts explicitly listed in ALLOWED_HOSTS may be fetched at all.
    Adding one means opening this file and writing down *why* it's
    permitted (confirmed terms of use, an API meant for this, a signed
-   data-sharing agreement) — that paper trail is the point. ALLOWED_HOSTS
-   ships empty: nobody has confirmed terms for a specific source from
-   inside this codebase yet, so nothing is enabled by default. See the
-   commented example below for the shape a real entry takes.
+   data-sharing agreement) — that paper trail is the point. Nothing gets
+   added here on a guess; see the one entry below for what "confirmed"
+   actually means in practice.
 2. robots.txt is fetched once per host and checked before every request.
    A disallowed path raises RobotsDisallowed instead of being fetched.
 3. A minimum delay is enforced between requests to the same host.
@@ -38,21 +37,20 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
-# Hostname -> short note on why it's permitted. Empty by default; see the
-# module docstring. Example (do not uncomment without actually confirming
-# the cited basis is still true):
-#
-# ALLOWED_HOSTS = {
-#     "datacatalog.cookcountyil.gov": (
-#         "Public Socrata open-data portal; the Medical Examiner "
-#         "Unidentified/Unclaimed Persons datasets (config/sources.json's "
-#         "cook_county_me_unidentified / cook_county_me_unclaimed) are "
-#         "published there specifically for API consumption. Verify the "
-#         "resource ids and field names are still current before relying "
-#         "on this — see the 'Verify:' curl command in each entry's notes."
-#     ),
-# }
-ALLOWED_HOSTS: dict[str, str] = {}
+# Hostname -> short note on why it's permitted. See the module docstring
+# for what adding an entry here means and commits you to.
+ALLOWED_HOSTS: dict[str, str] = {
+    "datacatalog.cookcountyil.gov": (
+        "Public Socrata open-data portal run by Cook County, IL — a "
+        "government API published specifically for programmatic reuse of "
+        "public records, the same purpose this project serves. Confirmed "
+        "with a real fetch on 2026-11-30 (the repo owner pasted a live "
+        "response; see goel/ingest/cook_county.py). Only the Unidentified "
+        "Persons dataset (config/sources.json's cook_county_me_unidentified) "
+        "is enabled so far — the Unclaimed Persons one is still an "
+        "unverified template."
+    ),
+}
 
 #: Identifies this project and gives a real place to complain if a host
 #: operator wants Goel's traffic to stop.

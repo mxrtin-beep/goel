@@ -43,7 +43,10 @@ class SourceAdapter(ABC):
 def _parse_date(value: str | None) -> date | None:
     if not value:
         return None
-    return date.fromisoformat(value)
+    # Socrata-style sources send a full timestamp ("2026-08-25T00:00:00.000")
+    # even for date-only fields; date.fromisoformat only accepts "YYYY-MM-DD",
+    # so take just that prefix.
+    return date.fromisoformat(value[:10])
 
 
 #: The normalized mapping shape every adapter in this package converts

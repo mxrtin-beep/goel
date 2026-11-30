@@ -42,10 +42,13 @@ def no_real_sleep():
         yield sleep_mock
 
 
-def test_default_allowed_hosts_is_empty():
-    # Nothing is fetchable out of the box. Adding a host is a deliberate,
-    # written-down decision — see fetch.py's module docstring.
-    assert ALLOWED_HOSTS == {}
+def test_allowed_hosts_entries_all_carry_a_written_reason():
+    # Nothing gets added to ALLOWED_HOSTS without a note on why it's
+    # permitted — see fetch.py's module docstring. A host not in here
+    # can't be fetched at all (test_host_not_allowed_raises below).
+    assert ALLOWED_HOSTS, "expected at least the verified Cook County entry"
+    for host, reason in ALLOWED_HOSTS.items():
+        assert isinstance(reason, str) and len(reason) > 20, f"{host} has no real justification"
 
 
 def test_host_not_allowed_raises_without_any_network_call():
