@@ -71,10 +71,6 @@ python3 -m goel.cli daily            # ingest + match + write reports — the on
                                       # enabled (it's then a real, if empty, no-op pipeline)
 python3 -m goel.cli status           # counts: active records by type/source, candidates by status
 python3 -m goel.cli review namus:MP-0001 namus:UP-9001 --status dismissed
-
-python3 -m goel.cli add-record --case-id TIP-1 --type unidentified --no-prompt \
-  --sex male --age-min 30 --age-max 40 --state IL --source-url https://example.org/article
-# or omit --no-prompt (and any flags you don't have handy) to be prompted for the rest
 ```
 
 ### The database
@@ -149,21 +145,6 @@ to act on it once you're ready:
    fetch any host not listed there, on purpose. `robots.txt` is still
    checked and rate limiting still applies even once a host is allowlisted.
 5. Set `"enabled": true` for that entry in `config/sources.json`.
-
-### Worst case: hand-entering a case
-
-Not every real lead comes from an API — a tip, a news article, a case you
-found on a site that isn't (yet, or ever) worth building an adapter for.
-`python -m goel.cli add-record --case-id ... --type ...` covers that: pass
-whatever fields you know as flags, and it prompts for anything you didn't
-(blank = unknown, `--no-prompt` to skip prompting entirely). It validates
-before saving — a bad `--type`/`--sex`/date is rejected, not silently
-stored — and writes into a manual-export file (`data/manual_exports/
-human_entered.json` by default; `--file` to use a different one, e.g. to
-keep different tipsters' entries apart). From there it's just another
-manual-export source: `goel ingest`/`daily` picks it up, matches it,
-reports it, same as anything else. Re-running `add-record` with the same
-`--case-id` updates that entry in place rather than duplicating it.
 
 ### Publishing
 
