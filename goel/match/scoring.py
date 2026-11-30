@@ -18,13 +18,18 @@ from dataclasses import dataclass
 from goel.schema import PersonRecord
 
 # Tunable weights. Kept as a flat dict so they're easy to reason about and
-# adjust without touching scoring logic.
+# adjust without touching scoring logic. Location carries real weight (and
+# a harsh same-state-or-not score below) because of simple arithmetic: a
+# pool of 1,154 missing persons against 330 unidentified persons is
+# 380,820 possible pairs, and sex/age/race alone will coincidentally align
+# on plenty of them. Most real matches are local; a cross-state pair
+# starts at a real disadvantage unless everything else lines up too.
 WEIGHTS = {
-    "sex": 0.20,
-    "age": 0.20,
-    "height": 0.15,
+    "sex": 0.15,
+    "age": 0.15,
+    "height": 0.10,
     "race_ethnicity": 0.10,
-    "location": 0.15,
+    "location": 0.30,
     "date": 0.10,
     "distinctive_features": 0.10,
 }
@@ -90,7 +95,10 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
         add("race_ethnicity", s, f"{m.race_ethnicity} vs {u.race_ethnicity}")
 
     if missing.event.state and unidentified.event.state:
-        s = 1.0 if missing.event.state == unidentified.event.state else 0.2
+        # Same state scores full; different states score low (not zero —
+        # people do cross state lines — but low enough that it takes
+        # strong agreement elsewhere to still clear a sane threshold).
+        s = 1.0 if missing.event.state == unidentified.event.state else 0.05
         add("location", s, f"{missing.event.state} vs {unidentified.event.state}")
 
     if missing.event.event_date and unidentified.event.event_date:

@@ -1,6 +1,6 @@
 {
   "manual_exports_dir": "data/manual_exports",
-  "min_score": 0.5,
+  "min_score": 0.65,
   "top_n": 50,
 
   "_readme": "Sources below are templates, disabled by default. Turning one on means: (1) verifying its terms of use / robots.txt allow this kind of automated access — this repo does not certify that for you, (2) adding its host to goel/ingest/fetch.py's ALLOWED_HOSTS with a written reason, (3) running the 'verify' curl command in that source's notes and fixing field_map to match what actually comes back, (4) setting enabled: true here. See README.md's 'Turning on a real source' section. No entry below has been fetched from inside this codebase — this session's network egress was restricted to search-engine results only (confirmed against several unrelated domains too, so it's a general sandbox restriction, not something specific to these sites) — so every url/field_map is a best-effort starting point from search results and general Socrata/CSV conventions, not a verified schema.",

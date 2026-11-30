@@ -67,3 +67,28 @@ def test_date_ordering_penalizes_remains_found_before_disappearance():
     result = score_pair(m, u)
     date_exp = next(e for e in result.explanations if e.field == "date")
     assert date_exp.score == 0.0
+
+
+def test_cross_state_pair_scores_much_lower_than_an_otherwise_identical_same_state_pair():
+    # The whole reason location carries real weight (see scoring.py's
+    # WEIGHTS comment): with thousands of records on each side, sex/age/
+    # race alone coincide often enough that a weak cross-state pair must
+    # not casually clear the same bar as a same-state one.
+    def record(record_type, state):
+        return PersonRecord(
+            source="test", source_case_id=state, record_type=record_type,
+            physical=PhysicalDescription(sex=Sex.MALE, age_min=30, age_max=35, race_ethnicity="White"),
+            event=CaseEvent(state=state),
+        )
+
+    same_state = score_pair(record(RecordType.MISSING, "TX"), record(RecordType.UNIDENTIFIED, "TX"))
+    diff_state = score_pair(record(RecordType.MISSING, "TX"), record(RecordType.UNIDENTIFIED, "OR"))
+
+    assert same_state.total_score > diff_state.total_score
+    assert diff_state.total_score < 0.65  # below the default min_score threshold on its own
+
+
+def test_location_is_the_single_largest_weight():
+    from goel.match.scoring import WEIGHTS
+
+    assert WEIGHTS["location"] == max(WEIGHTS.values())
