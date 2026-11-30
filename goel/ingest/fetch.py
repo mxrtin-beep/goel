@@ -50,6 +50,13 @@ ALLOWED_HOSTS: dict[str, str] = {
         "is enabled so far — the Unclaimed Persons one is still an "
         "unverified template."
     ),
+    "data.oregon.gov": (
+        "Public Socrata open-data portal run by the State of Oregon — "
+        "same basis as Cook County above. Confirmed with a real fetch on "
+        "2026-11-30 (a direct request from this session, which turned "
+        "out to have genuine network access) against the 'Missing Person "
+        "View (updated)' dataset; see goel/ingest/oregon.py."
+    ),
 }
 
 #: Identifies this project and gives a real place to complain if a host

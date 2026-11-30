@@ -29,6 +29,7 @@ from goel.ingest.cook_county import CookCountyUnidentifiedAdapter
 from goel.ingest.csv_file import CsvFileAdapter
 from goel.ingest.fetch import PoliteFetcher
 from goel.ingest.open_feed import OpenFeedAdapter
+from goel.ingest.oregon import OregonMissingPersonsAdapter
 from goel.schema import RecordType
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent.parent / "config" / "sources.json"
@@ -55,8 +56,16 @@ def _build_cook_county_unidentified(entry: dict, fetcher: PoliteFetcher) -> Cook
     return CookCountyUnidentifiedAdapter(**kwargs)
 
 
+def _build_oregon_missing_persons(entry: dict, fetcher: PoliteFetcher) -> OregonMissingPersonsAdapter:
+    kwargs = {"fetcher": fetcher}
+    if entry.get("url"):
+        kwargs["url"] = entry["url"]
+    return OregonMissingPersonsAdapter(**kwargs)
+
+
 _KIND_BUILDERS["open_feed_json"] = _build_open_feed_json
 _KIND_BUILDERS["cook_county_me_unidentified"] = _build_cook_county_unidentified
+_KIND_BUILDERS["oregon_missing_persons"] = _build_oregon_missing_persons
 
 
 @dataclass

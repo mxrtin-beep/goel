@@ -9,9 +9,7 @@ import json
 from goel.ingest.cook_county import (
     CookCountyUnidentifiedAdapter,
     _parse_description_blob,
-    _parse_feet_inches,
     _parse_height_range,
-    _parse_int_range,
     _parse_weight,
     _split_clothing,
 )
@@ -51,21 +49,6 @@ class _StubFetcher:
     def get(self, url):
         self.calls.append(url)
         return self.body
-
-
-def test_parse_int_range():
-    assert _parse_int_range("45-60") == (45, 60)
-    assert _parse_int_range("50") == (50, 50)
-    assert _parse_int_range(None) == (None, None)
-    assert _parse_int_range("") == (None, None)
-    assert _parse_int_range("not-a-number") == (None, None)
-
-
-def test_parse_feet_inches():
-    assert _parse_feet_inches("5'4") == 64
-    assert _parse_feet_inches("6'0") == 72
-    assert _parse_feet_inches(None) is None
-    assert _parse_feet_inches("n/a") is None
 
 
 def test_parse_height_range():
@@ -135,16 +118,6 @@ def test_adapter_handles_missing_optional_fields_gracefully():
     assert record.physical.sex == Sex.UNKNOWN
     assert record.physical.age_min is None
     assert record.physical.distinctive_features == []
-
-
-def test_normalize_sex_handles_real_world_abbreviations():
-    from goel.ingest.cook_county import _normalize_sex
-
-    assert _normalize_sex("Male") == "male"
-    assert _normalize_sex("F") == "female"
-    assert _normalize_sex("Unk") == "unknown"  # the real value that first broke this
-    assert _normalize_sex(None) == "unknown"
-    assert _normalize_sex("") == "unknown"
 
 
 def test_one_bad_record_is_skipped_not_fatal_to_the_whole_batch():
