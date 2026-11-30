@@ -92,3 +92,42 @@ def test_location_is_the_single_largest_weight():
     from goel.match.scoring import WEIGHTS
 
     assert WEIGHTS["location"] == max(WEIGHTS.values())
+
+
+def test_weight_is_scored_as_a_range_overlap():
+    m = make_record(RecordType.MISSING, weight_lb_min=150, weight_lb_max=160)
+    u = make_record(RecordType.UNIDENTIFIED, weight_lb_min=155, weight_lb_max=165)
+    result = score_pair(m, u)
+    weight_exp = next(e for e in result.explanations if e.field == "weight")
+    assert weight_exp.score > 0.5
+
+    far_u = make_record(RecordType.UNIDENTIFIED, weight_lb_min=250, weight_lb_max=260)
+    far_result = score_pair(m, far_u)
+    far_exp = next(e for e in far_result.explanations if e.field == "weight")
+    assert far_exp.score == 0.0
+
+
+def test_hair_and_eye_color_use_lenient_word_overlap():
+    m = make_record(RecordType.MISSING, hair_color="Brown", eye_color="Blue")
+    exact = make_record(RecordType.UNIDENTIFIED, hair_color="Brown", eye_color="Blue")
+    result = score_pair(m, exact)
+    hair_exp = next(e for e in result.explanations if e.field == "hair_color")
+    eye_exp = next(e for e in result.explanations if e.field == "eye_color")
+    assert hair_exp.score == 1.0
+    assert eye_exp.score == 1.0
+
+    # multi-word source value ("BLOND OR STRAWBERRY") still credits a
+    # shared word rather than failing an exact-string match
+    messy = make_record(RecordType.UNIDENTIFIED, hair_color="BLOND OR BROWN", eye_color="Green")
+    messy_result = score_pair(m, messy)
+    messy_hair = next(e for e in messy_result.explanations if e.field == "hair_color")
+    messy_eye = next(e for e in messy_result.explanations if e.field == "eye_color")
+    assert messy_hair.score > 0.0  # "brown" is shared
+    assert messy_eye.score == 0.0  # no shared words at all
+
+
+def test_hair_and_eye_color_absent_on_either_side_are_excluded_not_zero():
+    m = make_record(RecordType.MISSING, hair_color="Brown")
+    u = make_record(RecordType.UNIDENTIFIED)  # no hair_color at all
+    result = score_pair(m, u)
+    assert "hair_color" not in {e.field for e in result.explanations}

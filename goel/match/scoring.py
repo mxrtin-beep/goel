@@ -25,13 +25,16 @@ from goel.schema import PersonRecord
 # on plenty of them. Most real matches are local; a cross-state pair
 # starts at a real disadvantage unless everything else lines up too.
 WEIGHTS = {
-    "sex": 0.15,
-    "age": 0.15,
-    "height": 0.10,
-    "race_ethnicity": 0.10,
-    "location": 0.30,
-    "date": 0.10,
-    "distinctive_features": 0.10,
+    "sex": 0.14,
+    "age": 0.13,
+    "height": 0.07,
+    "weight": 0.05,
+    "race_ethnicity": 0.08,
+    "location": 0.28,
+    "date": 0.08,
+    "distinctive_features": 0.08,
+    "hair_color": 0.05,
+    "eye_color": 0.04,
 }
 
 
@@ -59,6 +62,20 @@ def _range_overlap_score(a_min, a_max, b_min, b_max) -> float | None:
     overlap = min(a_max, b_max) - max(a_min, b_min)
     span = max(a_max, b_max) - min(a_min, b_min)
     return 1.0 if span == 0 else min(1.0, overlap / span + 0.5)
+
+
+def _word_overlap_score(text_a: str, text_b: str) -> float:
+    """Fraction of the shorter text's words also present in the longer
+    one — lenient on purpose (word order, extra words, "BLOND OR
+    STRAWBERRY" vs "Blonde" sharing nothing is a known miss), since this
+    is free-text filled in by different people in different formats, not
+    a controlled vocabulary."""
+    a_words = set(text_a.lower().split())
+    b_words = set(text_b.lower().split())
+    if not a_words or not b_words:
+        return 0.0
+    overlap = a_words & b_words
+    return min(1.0, len(overlap) / max(1, min(len(a_words), len(b_words))))
 
 
 def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult:
@@ -90,9 +107,20 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
     )
     add("height", height_score, f"height {m.height_in_min}-{m.height_in_max}in vs {u.height_in_min}-{u.height_in_max}in")
 
+    weight_score = _range_overlap_score(m.weight_lb_min, m.weight_lb_max, u.weight_lb_min, u.weight_lb_max)
+    add("weight", weight_score, f"weight {m.weight_lb_min}-{m.weight_lb_max}lb vs {u.weight_lb_min}-{u.weight_lb_max}lb")
+
     if m.race_ethnicity and u.race_ethnicity:
         s = 1.0 if m.race_ethnicity.lower() == u.race_ethnicity.lower() else 0.0
         add("race_ethnicity", s, f"{m.race_ethnicity} vs {u.race_ethnicity}")
+
+    if m.hair_color and u.hair_color:
+        s = _word_overlap_score(m.hair_color, u.hair_color)
+        add("hair_color", s, f"{m.hair_color} vs {u.hair_color}")
+
+    if m.eye_color and u.eye_color:
+        s = _word_overlap_score(m.eye_color, u.eye_color)
+        add("eye_color", s, f"{m.eye_color} vs {u.eye_color}")
 
     if missing.event.state and unidentified.event.state:
         # Same state scores full; different states score low (not zero —
@@ -113,12 +141,10 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
         add("date", s, f"{missing.event.event_date} vs {unidentified.event.event_date} ({delta_days}d)")
 
     if m.distinctive_features and u.distinctive_features:
-        m_text = " ".join(m.distinctive_features).lower()
-        u_text = " ".join(u.distinctive_features).lower()
-        m_words = set(m_text.split())
-        u_words = set(u_text.split())
-        overlap = m_words & u_words
-        s = min(1.0, len(overlap) / max(1, min(len(m_words), len(u_words))))
+        m_text = " ".join(m.distinctive_features)
+        u_text = " ".join(u.distinctive_features)
+        s = _word_overlap_score(m_text, u_text)
+        overlap = set(m_text.lower().split()) & set(u_text.lower().split())
         add("distinctive_features", s, f"shared terms: {sorted(overlap) or 'none'}")
 
     # Normalize by weight actually used, so missing data doesn't silently
