@@ -72,6 +72,21 @@ ALLOWED_HOSTS: dict[str, str] = {
         "/missing/featured-unidentified-persons), not via a catalog "
         "search."
     ),
+    "coroner.saccounty.gov": (
+        "Sacramento County (CA) Coroner's 'Unidentified Deceased "
+        "Persons' page. NOT a JSON API: a server-rendered county "
+        "government site, so this is another explicit exception to "
+        "goel/ingest/open_feed.py's 'no page-scraping' default, made "
+        "for the same reasons as oag.ca.gov above — official public "
+        "content published for exactly this project's purpose. This "
+        "host has no robots.txt at all (checked 2026-12-01: a 404, not "
+        "a disallow), so standard crawler convention is 'no "
+        "restrictions stated' rather than 'deny everything'; "
+        "goel/ingest/sacramento.py still applies a polite delay between "
+        "requests even though none is stated. Confirmed with real "
+        "fetches on 2026-12-01 (43 case detail pages, consistent "
+        "labeled-field format); see tests/fixtures/sacramento/."
+    ),
 }
 
 #: Identifies this project and gives a real place to complain if a host

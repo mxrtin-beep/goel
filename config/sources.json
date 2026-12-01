@@ -63,6 +63,14 @@
       "notes": "California DOJ's missing-persons search (oag.ca.gov/missing/search) — same source and justification as ca_doj_unidentified above. VERIFIED 2026-11-30: roughly 3,200 people across ~160 listing pages (name/DOB/race/sex only), each with its own detail page carrying the fields that matter for matching (date last seen, height, weight, hair/eye color). Fetching every detail page in one run would take ~9 hours at this host's 10-second crawl-delay, so this adapter enriches at most max_detail_fetches_per_run new people per run (default 300, ~50 min) and relies on PoliteFetcher's on-disk cache to skip ones already fetched — a person without a cached detail page yet has name/DOB/race/sex but no event_date, which is honestly incomplete rather than silently wrong. Expect roughly 1-2 weeks of daily runs to finish enriching the full backlog from cold, then it's just keeping pace with new listings. The daily workflow needs PoliteFetcher's cache_dir to persist between runs for this to work — see .github/workflows/daily-check.yml.",
       "url": "https://oag.ca.gov/missing/search",
       "record_type": "missing"
+    },
+    {
+      "name": "sacramento_unidentified",
+      "kind": "sacramento_unidentified",
+      "enabled": true,
+      "notes": "Sacramento County (CA) Coroner's 'Unidentified Deceased Persons' page — found 2026-12-01 while looking for more CA unidentified-persons data than CA DOJ's 7 'Featured' cases. Same HTML-scraping-exception justification as ca_doj_unidentified (see goel/ingest/sacramento.py's module docstring and goel/ingest/fetch.py's ALLOWED_HOSTS entry). VERIFIED 2026-12-01: 43 case detail pages, consistent labeled-field format, small enough to fetch in full every run (no incremental enrichment needed, unlike ca_doj_missing). Note: at least one case (05-01467) overlaps with a CA DOJ featured case — a known, harmless duplication, not a bug.",
+      "url": "https://coroner.saccounty.gov/us/en/unidentified-deceased-persons.html",
+      "record_type": "unidentified"
     }
   ]
 }
