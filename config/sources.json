@@ -71,6 +71,14 @@
       "notes": "Sacramento County (CA) Coroner's 'Unidentified Deceased Persons' page — found 2026-12-01 while looking for more CA unidentified-persons data than CA DOJ's 7 'Featured' cases. Same HTML-scraping-exception justification as ca_doj_unidentified (see goel/ingest/sacramento.py's module docstring and goel/ingest/fetch.py's ALLOWED_HOSTS entry). VERIFIED 2026-12-01: 43 case detail pages, consistent labeled-field format, small enough to fetch in full every run (no incremental enrichment needed, unlike ca_doj_missing). Note: at least one case (05-01467) overlaps with a CA DOJ featured case — a known, harmless duplication, not a bug.",
       "url": "https://coroner.saccounty.gov/us/en/unidentified-deceased-persons.html",
       "record_type": "unidentified"
+    },
+    {
+      "name": "orange_county_unidentified",
+      "kind": "orange_county_unidentified",
+      "enabled": true,
+      "notes": "Orange County (CA) Sheriff-Coroner's 'Unidentified Dead' pages (John Does / Jane Does) — found 2026-12-02 continuing the search for more CA unidentified-persons data beyond CA DOJ's 7 'Featured' cases and Sacramento's 43. Same HTML-scraping-exception justification as sacramento_unidentified (see goel/ingest/orange_county.py's module docstring and goel/ingest/fetch.py's ALLOWED_HOSTS entry). VERIFIED 2026-12-02: 44 cases (31 John Does + 13 Jane Does) across two listing pages, each case appears as a detail page with clean mostly-numeric fields (height/weight already in inches/lbs, no feet-inches parsing needed). Case label formatting varies slightly between entries (e.g. 'DATE of DEATH' vs 'DATE OF DEATH'), handled with case-insensitive field matching rather than assuming one canonical format.",
+      "url": "https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead",
+      "record_type": "unidentified"
     }
   ]
 }

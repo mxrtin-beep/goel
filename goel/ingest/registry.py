@@ -30,6 +30,7 @@ from goel.ingest.cook_county import CookCountyUnidentifiedAdapter
 from goel.ingest.csv_file import CsvFileAdapter
 from goel.ingest.fetch import PoliteFetcher
 from goel.ingest.open_feed import OpenFeedAdapter
+from goel.ingest.orange_county import OrangeCountyUnidentifiedAdapter
 from goel.ingest.oregon import OregonMissingPersonsAdapter
 from goel.ingest.sacramento import SacramentoUnidentifiedAdapter
 from goel.schema import RecordType
@@ -84,12 +85,17 @@ def _build_sacramento_unidentified(entry: dict, fetcher: PoliteFetcher) -> Sacra
     return SacramentoUnidentifiedAdapter()
 
 
+def _build_orange_county_unidentified(entry: dict, fetcher: PoliteFetcher) -> OrangeCountyUnidentifiedAdapter:
+    return OrangeCountyUnidentifiedAdapter()
+
+
 _KIND_BUILDERS["open_feed_json"] = _build_open_feed_json
 _KIND_BUILDERS["cook_county_me_unidentified"] = _build_cook_county_unidentified
 _KIND_BUILDERS["oregon_missing_persons"] = _build_oregon_missing_persons
 _KIND_BUILDERS["ca_doj_unidentified"] = _build_ca_doj_unidentified
 _KIND_BUILDERS["ca_doj_missing"] = _build_ca_doj_missing
 _KIND_BUILDERS["sacramento_unidentified"] = _build_sacramento_unidentified
+_KIND_BUILDERS["orange_county_unidentified"] = _build_orange_county_unidentified
 
 
 @dataclass

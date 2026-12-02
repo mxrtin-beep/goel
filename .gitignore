@@ -32,3 +32,8 @@ data/manual_exports/*.csv
 # the daily workflow persists it instead via actions/cache, see
 # .github/workflows/daily-check.yml.
 data/ca_doj_detail_cache/
+
+# on-disk cache of already-fetched Orange County unidentified-persons
+# detail pages (goel/ingest/orange_county.py's DEFAULT_DETAIL_CACHE_DIR)
+# — same reasoning as data/ca_doj_detail_cache/ above.
+data/orange_county_detail_cache/

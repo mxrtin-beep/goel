@@ -87,6 +87,23 @@ ALLOWED_HOSTS: dict[str, str] = {
         "fetches on 2026-12-01 (43 case detail pages, consistent "
         "labeled-field format); see tests/fixtures/sacramento/."
     ),
+    "www.ocsheriff.gov": (
+        "Orange County (CA) Sheriff-Coroner's 'Unidentified Dead' pages "
+        "(John Does / Jane Does). NOT a JSON API: a server-rendered county "
+        "government site, same exception and reasoning as "
+        "coroner.saccounty.gov above. robots.txt (checked 2026-12-02) is "
+        "the standard Drupal default and does not disallow this path; no "
+        "crawl-delay is stated, so goel/ingest/orange_county.py uses "
+        "PoliteFetcher's project-wide default delay. Confirmed with real "
+        "fetches on 2026-12-02 (44 cases across the two listing pages, "
+        "consistent labeled-field format once label-case variation is "
+        "handled — see that module's docstring); see "
+        "tests/fixtures/orange_county/. Detail-page links on these "
+        "listings also resolve on the bare 'ocsheriff.gov' host and under "
+        "a legacy URL path prefix the site hasn't fully retired — this "
+        "adapter normalizes everything to this host before fetching, so "
+        "only this one entry is needed."
+    ),
 }
 
 #: Identifies this project and gives a real place to complain if a host

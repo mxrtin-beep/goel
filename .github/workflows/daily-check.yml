@@ -51,6 +51,16 @@ jobs:
           path: data/ca_doj_detail_cache
           key: ca-doj-detail-cache
 
+      # Same reasoning as above, for Orange County's unidentified-persons
+      # detail pages (see DEFAULT_DETAIL_CACHE_DIR in
+      # goel/ingest/orange_county.py) — this source has no per-case state
+      # file at all, so without a cache every run re-fetches all ~115
+      # known detail URLs (covering only ~44 real cases) for nothing new.
+      - uses: actions/cache@v4
+        with:
+          path: data/orange_county_detail_cache
+          key: orange-county-detail-cache
+
       - name: Run daily ingest + match
         run: python -m goel.cli daily --db data/goel.db
 
