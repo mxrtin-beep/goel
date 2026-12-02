@@ -167,6 +167,22 @@ def test_missing_adapter_persists_enriched_state_across_runs(tmp_path):
     assert len(detail_fetches) == 2  # 1 free re-fetch of the cached one + 1 new
 
 
+def test_missing_adapter_caches_detail_pages_on_disk_when_no_fetcher_is_injected(tmp_path):
+    """Regression for the real 2026-12-01 production run: when no
+    fetcher is injected (the real daily-run path, used by registry.py),
+    a fetched detail page must land in detail_cache_dir so re-confirming
+    an already-enriched page on a later run reads it from disk instead
+    of the network. Without this, 309 already-enriched pages at the
+    host's 10s crawl-delay ate ~51 minutes of a 2-hour run before any new
+    page got fetched — and that only grows as more pages get enriched."""
+    cache_dir = tmp_path / "detail_cache"
+    adapter = CaliforniaMissingPersonsAdapter(
+        max_detail_fetches=0, enriched_state_path=tmp_path / "enriched.json", detail_cache_dir=cache_dir
+    )
+    assert adapter.detail_fetcher.cache_dir == cache_dir
+    assert adapter.detail_fetcher is not adapter.fetcher
+
+
 def test_missing_adapter_without_detail_has_demographics_but_no_event_date(tmp_path):
     fetcher = _ListingAndDetailFetcher()
     adapter = CaliforniaMissingPersonsAdapter(

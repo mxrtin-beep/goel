@@ -37,6 +37,20 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # Caches already-fetched ca_doj_missing detail pages (see
+      # DEFAULT_DETAIL_CACHE_DIR in goel/ingest/ca_doj.py) across runs
+      # without committing hundreds of MB of raw HTML to git. Without
+      # this, every run re-fetches every already-enriched page over the
+      # network at the host's 10s crawl-delay, a cost that only grows as
+      # more pages get enriched — it ate ~51 minutes of a 2-hour run on
+      # 2026-12-01 with just 309 pages enriched, before any new page got
+      # fetched. No explicit cache key bump is needed: entries are
+      # content-addressed by URL hash and never go stale.
+      - uses: actions/cache@v4
+        with:
+          path: data/ca_doj_detail_cache
+          key: ca-doj-detail-cache
+
       - name: Run daily ingest + match
         run: python -m goel.cli daily --db data/goel.db
 

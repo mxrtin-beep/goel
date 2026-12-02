@@ -24,3 +24,11 @@ data/manual_exports/*.csv
 
 # local HTTP cache for goel.ingest.fetch.PoliteFetcher
 .goel_fetch_cache/
+
+# on-disk cache of already-enriched CA DOJ missing-person detail pages
+# (goel/ingest/ca_doj.py's DEFAULT_DETAIL_CACHE_DIR) — deliberately NOT
+# committed (it would grow to hundreds of MB of raw HTML with no benefit
+# once ca_doj_missing_enriched.json already tracks which pages are done);
+# the daily workflow persists it instead via actions/cache, see
+# .github/workflows/daily-check.yml.
+data/ca_doj_detail_cache/

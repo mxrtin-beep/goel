@@ -275,6 +275,18 @@ def _parse_detail_weight(value: str | None) -> int | None:
 DEFAULT_ENRICHED_STATE_PATH = (
     Path(__file__).resolve().parent.parent.parent / "data" / "ca_doj_missing_enriched.json"
 )
+# Detail pages are re-fetched every run (the record has to be rebuilt from
+# the page's fields each time, since only the *path*, not the parsed
+# fields, is persisted in enriched_state_path above) — but a page already
+# in enriched_state_path never changes, so there's no reason to hit the
+# network for it again. Without this cache, re-confirming already-enriched
+# pages costs 10s/page and grows every day as more get enriched, eventually
+# consuming the whole run before any new page gets fetched (hit in
+# practice on 2026-12-01 with 309 already-enriched pages: ~51 minutes of
+# the 2-hour run spent re-fetching pages we already had, for nothing new).
+DEFAULT_DETAIL_CACHE_DIR = (
+    Path(__file__).resolve().parent.parent.parent / "data" / "ca_doj_detail_cache"
+)
 
 
 def _load_enriched_state(path: Path) -> set[str]:
@@ -301,8 +313,25 @@ class CaliforniaMissingPersonsAdapter(SourceAdapter):
         max_detail_fetches: int = MAX_DETAIL_FETCHES_PER_RUN,
         max_listing_pages: int = MAX_LISTING_PAGES,
         enriched_state_path: str | Path = DEFAULT_ENRICHED_STATE_PATH,
+        detail_fetcher: PoliteFetcher | None = None,
+        detail_cache_dir: str | Path = DEFAULT_DETAIL_CACHE_DIR,
     ):
+        # Listing pages are deliberately NOT cached: they're how new
+        # people and removals get noticed day to day, so they need a
+        # real fetch every run. Detail pages, once enriched, never
+        # change, so they get their own cached fetcher — defaulting to
+        # `fetcher` (not a second real network fetcher) when the caller
+        # passed one explicitly, so a test or script that injects a
+        # single stub fetcher for everything still sees every call.
         self.fetcher = fetcher or PoliteFetcher(min_delay_seconds=CA_DOJ_MIN_DELAY_SECONDS)
+        if detail_fetcher is not None:
+            self.detail_fetcher = detail_fetcher
+        elif fetcher is not None:
+            self.detail_fetcher = fetcher
+        else:
+            self.detail_fetcher = PoliteFetcher(
+                min_delay_seconds=CA_DOJ_MIN_DELAY_SECONDS, cache_dir=Path(detail_cache_dir)
+            )
         self.search_url = search_url
         self.max_detail_fetches = max_detail_fetches
         self.max_listing_pages = max_listing_pages
@@ -364,7 +393,7 @@ class CaliforniaMissingPersonsAdapter(SourceAdapter):
         return items
 
     def _fetch_detail(self, url: str) -> dict:
-        text = _strip_html(self.fetcher.get(url).decode("utf-8", errors="replace"))
+        text = _strip_html(self.detail_fetcher.get(url).decode("utf-8", errors="replace"))
         fields = _labeled_fields(text, _DETAIL_LABELS, extra_stops=_DETAIL_STOPS)
         city_match = _LAST_SEEN_CITY_PATTERN.search(text)
         fields["_city"] = city_match.group(1).strip() if city_match else None
