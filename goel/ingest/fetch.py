@@ -104,6 +104,19 @@ ALLOWED_HOSTS: dict[str, str] = {
         "adapter normalizes everything to this host before fetching, so "
         "only this one entry is needed."
     ),
+    "www.smcgov.org": (
+        "San Mateo County (CA) Coroner's 'Unidentified Persons' pages "
+        "(John Doe / Jane Doe). NOT a JSON API: a server-rendered county "
+        "government site, same exception and reasoning as "
+        "www.ocsheriff.gov above. robots.txt (checked 2026-12-03) is the "
+        "standard Drupal default, explicitly states 'Crawl-delay: 10' "
+        "(respected via goel/ingest/san_mateo.py's SMC_MIN_DELAY_SECONDS), "
+        "and does not disallow /coroner/*. Confirmed with real fetches "
+        "on 2026-12-03 (25 cases across the two listing pages — 22 John "
+        "Does, 3 Jane Does — each with exactly one stable detail URL, "
+        "unlike ocsheriff.gov's duplicate-URL quirk); see "
+        "tests/fixtures/san_mateo/."
+    ),
 }
 
 #: Identifies this project and gives a real place to complain if a host

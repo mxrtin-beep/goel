@@ -33,6 +33,7 @@ from goel.ingest.open_feed import OpenFeedAdapter
 from goel.ingest.orange_county import OrangeCountyUnidentifiedAdapter
 from goel.ingest.oregon import OregonMissingPersonsAdapter
 from goel.ingest.sacramento import SacramentoUnidentifiedAdapter
+from goel.ingest.san_mateo import SanMateoUnidentifiedAdapter
 from goel.schema import RecordType
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent.parent / "config" / "sources.json"
@@ -89,6 +90,10 @@ def _build_orange_county_unidentified(entry: dict, fetcher: PoliteFetcher) -> Or
     return OrangeCountyUnidentifiedAdapter()
 
 
+def _build_san_mateo_unidentified(entry: dict, fetcher: PoliteFetcher) -> SanMateoUnidentifiedAdapter:
+    return SanMateoUnidentifiedAdapter()
+
+
 _KIND_BUILDERS["open_feed_json"] = _build_open_feed_json
 _KIND_BUILDERS["cook_county_me_unidentified"] = _build_cook_county_unidentified
 _KIND_BUILDERS["oregon_missing_persons"] = _build_oregon_missing_persons
@@ -96,6 +101,7 @@ _KIND_BUILDERS["ca_doj_unidentified"] = _build_ca_doj_unidentified
 _KIND_BUILDERS["ca_doj_missing"] = _build_ca_doj_missing
 _KIND_BUILDERS["sacramento_unidentified"] = _build_sacramento_unidentified
 _KIND_BUILDERS["orange_county_unidentified"] = _build_orange_county_unidentified
+_KIND_BUILDERS["san_mateo_unidentified"] = _build_san_mateo_unidentified
 
 
 @dataclass

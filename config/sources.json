@@ -79,6 +79,14 @@
       "notes": "Orange County (CA) Sheriff-Coroner's 'Unidentified Dead' pages (John Does / Jane Does) — found 2026-12-02 continuing the search for more CA unidentified-persons data beyond CA DOJ's 7 'Featured' cases and Sacramento's 43. Same HTML-scraping-exception justification as sacramento_unidentified (see goel/ingest/orange_county.py's module docstring and goel/ingest/fetch.py's ALLOWED_HOSTS entry). VERIFIED 2026-12-02: 44 cases (31 John Does + 13 Jane Does) across two listing pages, each case appears as a detail page with clean mostly-numeric fields (height/weight already in inches/lbs, no feet-inches parsing needed). Case label formatting varies slightly between entries (e.g. 'DATE of DEATH' vs 'DATE OF DEATH'), handled with case-insensitive field matching rather than assuming one canonical format.",
       "url": "https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead",
       "record_type": "unidentified"
+    },
+    {
+      "name": "san_mateo_unidentified",
+      "kind": "san_mateo_unidentified",
+      "enabled": true,
+      "notes": "San Mateo County (CA) Coroner's 'Unidentified Persons' pages (John Doe / Jane Doe) — found 2026-12-03 continuing the search for more CA unidentified-persons data (after CA DOJ's 7, Sacramento's 43, Orange County's 45). Same HTML-scraping-exception justification as orange_county_unidentified (see goel/ingest/san_mateo.py's module docstring and goel/ingest/fetch.py's ALLOWED_HOSTS entry). VERIFIED 2026-12-03: 25 cases (22 John Does + 3 Jane Does) across two listing pages, each with exactly one stable detail URL (no duplicate-URL dedup needed, unlike Orange County). Field labels and value formats vary between cases (Gender vs Sex, feet-inches vs plain 'Unknown' heights, prose age ranges) — handled with case-insensitive field matching and defensive parsing rather than assuming one canonical format.",
+      "url": "https://www.smcgov.org/coroner/john-doe",
+      "record_type": "unidentified"
     }
   ]
 }
