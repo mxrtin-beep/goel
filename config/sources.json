@@ -1,0 +1,92 @@
+{
+  "manual_exports_dir": "data/manual_exports",
+  "min_score": 0.65,
+  "top_n": 50,
+
+  "_readme": "Sources below are templates, disabled by default. Turning one on means: (1) verifying its terms of use / robots.txt allow this kind of automated access — this repo does not certify that for you, (2) adding its host to goel/ingest/fetch.py's ALLOWED_HOSTS with a written reason, (3) running the 'verify' curl command in that source's notes and fixing field_map to match what actually comes back, (4) setting enabled: true here. See README.md's 'Turning on a real source' section. No entry below has been fetched from inside this codebase — this session's network egress was restricted to search-engine results only (confirmed against several unrelated domains too, so it's a general sandbox restriction, not something specific to these sites) — so every url/field_map is a best-effort starting point from search results and general Socrata/CSV conventions, not a verified schema.",
+
+  "sources": [
+    {
+      "name": "cook_county_me_unidentified",
+      "kind": "cook_county_me_unidentified",
+      "enabled": false,
+      "notes": "Cook County (IL) Medical Examiner 'Unidentified Persons' dataset, on the county's Socrata open-data portal. VERIFIED 2026-11-30 with a real fetch (pasted by the repo owner from a browser, not guessed) — see goel/ingest/cook_county.py's module docstring for the confirmed sample response and tests/test_cook_county.py for the fixture. This dataset packs age/height/hair/weight into free-text fields rather than one clean field each, so this adapter is dedicated code (goel.ingest.cook_county.CookCountyUnidentifiedAdapter), not a generic field_map — there's nothing to configure here beyond enabled/disabled. DISABLED 2026-12-01: project scope narrowed to California only — IL/OR data was producing mostly coincidental cross-state noise, not real leads. Code and fixture kept in case multi-state matching is revisited later.",
+      "url": "https://datacatalog.cookcountyil.gov/resource/y8dh-5w5c.json",
+      "record_type": "unidentified"
+    },
+    {
+      "name": "cook_county_me_unclaimed",
+      "kind": "open_feed_json",
+      "enabled": false,
+      "notes": "Cook County (IL) Medical Examiner 'Unclaimed Persons' dataset — same portal, same caveats as cook_county_me_unidentified above. Resource id jmub-3h99 confirmed via search-result URL (datacatalog.cookcountyil.gov/dataset/Medical-Examiner-Unclaimed-Persons/jmub-3h99); field_map is an unverified guess. These cases ARE identified (name known) but unclaimed by next-of-kin, hence record_type 'unclaimed' — see goel/schema.py's RecordType.UNCLAIMED for why that's excluded from identity-matching but still stored. Verify: curl -s 'https://datacatalog.cookcountyil.gov/resource/jmub-3h99.json?$limit=1' | python3 -m json.tool",
+      "url": "https://datacatalog.cookcountyil.gov/resource/jmub-3h99.json",
+      "record_type": "unclaimed",
+      "field_map": {
+        "case_id": "case_number",
+        "name": "decedent_name",
+        "sex": "gender",
+        "race_ethnicity": "race",
+        "event_date": "date_of_death",
+        "location_text": "residence_city"
+      }
+    },
+    {
+      "name": "oregon_missing_persons",
+      "kind": "oregon_missing_persons",
+      "enabled": false,
+      "notes": "Oregon's statewide Missing Persons dataset ('Missing Person View (updated)'), on the state's Socrata open-data portal. VERIFIED 2026-11-30 with a real fetch (this session had genuine network access, not just search results) — 1154 active records at verification time. See goel/ingest/oregon.py's module docstring for why this needed dedicated code: no case id field at all (we derive one), two different ages given (we use the span between them), and a few records use 01/01/1970 as a placeholder for 'no date on file'. DISABLED 2026-12-01: project scope narrowed to California only — IL/OR data was producing mostly coincidental cross-state noise, not real leads. Code and fixture kept in case multi-state matching is revisited later.",
+      "url": "https://data.oregon.gov/resource/8dwn-u8av.json",
+      "record_type": "missing"
+    },
+    {
+      "name": "namus",
+      "kind": "open_feed_json",
+      "enabled": false,
+      "notes": "NamUs (namus.gov) is the national clearinghouse this project cares most about, and is searchable by the public on its website — but bulk/automated access is explicitly restricted to a 'trusted external client' data-import program requiring a sponsored account and a server-to-server agreement with NamUs/OJP (per namus.nij.ojp.gov/dashboards/data-imports, as of research done 2026-08). No self-serve API exists to configure here. To use NamUs data: request the official data-import partnership, and once/if granted, add an adapter using those credentials — or use a permitted manual export (a saved search you're allowed to export) via data/manual_exports/, which needs no code changes.",
+      "url": null,
+      "record_type": "unidentified",
+      "field_map": {}
+    },
+    {
+      "name": "ca_doj_unidentified",
+      "kind": "ca_doj_unidentified",
+      "enabled": true,
+      "notes": "California DOJ's 'Featured Unidentified Persons' page (oag.ca.gov/missing/featured-unidentified-persons) — found and verified directly by the repo owner, not via open-data catalog search (this isn't an open-data portal, it's a server-rendered state government site, hence an HTML-scraping adapter — a deliberate exception, see goel/ingest/ca_doj.py's module docstring for the justification: robots.txt permits /missing/*, official content for exactly this project's purpose, and this host's own stated 10-second crawl-delay is respected). VERIFIED 2026-11-30 against the live page: 7 entries, no pagination, dental/clothing/jewelry/outstanding-features detail far richer than Cook County's data.",
+      "url": "https://oag.ca.gov/missing/featured-unidentified-persons",
+      "record_type": "unidentified"
+    },
+    {
+      "name": "ca_doj_missing",
+      "kind": "ca_doj_missing",
+      "enabled": true,
+      "max_detail_fetches_per_run": 300,
+      "notes": "California DOJ's missing-persons search (oag.ca.gov/missing/search) — same source and justification as ca_doj_unidentified above. VERIFIED 2026-11-30: roughly 3,200 people across ~160 listing pages (name/DOB/race/sex only), each with its own detail page carrying the fields that matter for matching (date last seen, height, weight, hair/eye color). Fetching every detail page in one run would take ~9 hours at this host's 10-second crawl-delay, so this adapter enriches at most max_detail_fetches_per_run new people per run (default 300, ~50 min) and relies on PoliteFetcher's on-disk cache to skip ones already fetched — a person without a cached detail page yet has name/DOB/race/sex but no event_date, which is honestly incomplete rather than silently wrong. Expect roughly 1-2 weeks of daily runs to finish enriching the full backlog from cold, then it's just keeping pace with new listings. The daily workflow needs PoliteFetcher's cache_dir to persist between runs for this to work — see .github/workflows/daily-check.yml.",
+      "url": "https://oag.ca.gov/missing/search",
+      "record_type": "missing"
+    },
+    {
+      "name": "sacramento_unidentified",
+      "kind": "sacramento_unidentified",
+      "enabled": true,
+      "notes": "Sacramento County (CA) Coroner's 'Unidentified Deceased Persons' page — found 2026-12-01 while looking for more CA unidentified-persons data than CA DOJ's 7 'Featured' cases. Same HTML-scraping-exception justification as ca_doj_unidentified (see goel/ingest/sacramento.py's module docstring and goel/ingest/fetch.py's ALLOWED_HOSTS entry). VERIFIED 2026-12-01: 43 case detail pages, consistent labeled-field format, small enough to fetch in full every run (no incremental enrichment needed, unlike ca_doj_missing). Note: at least one case (05-01467) overlaps with a CA DOJ featured case — a known, harmless duplication, not a bug.",
+      "url": "https://coroner.saccounty.gov/us/en/unidentified-deceased-persons.html",
+      "record_type": "unidentified"
+    },
+    {
+      "name": "orange_county_unidentified",
+      "kind": "orange_county_unidentified",
+      "enabled": true,
+      "notes": "Orange County (CA) Sheriff-Coroner's 'Unidentified Dead' pages (John Does / Jane Does) — found 2026-12-02 continuing the search for more CA unidentified-persons data beyond CA DOJ's 7 'Featured' cases and Sacramento's 43. Same HTML-scraping-exception justification as sacramento_unidentified (see goel/ingest/orange_county.py's module docstring and goel/ingest/fetch.py's ALLOWED_HOSTS entry). VERIFIED 2026-12-02: 44 cases (31 John Does + 13 Jane Does) across two listing pages, each case appears as a detail page with clean mostly-numeric fields (height/weight already in inches/lbs, no feet-inches parsing needed). Case label formatting varies slightly between entries (e.g. 'DATE of DEATH' vs 'DATE OF DEATH'), handled with case-insensitive field matching rather than assuming one canonical format.",
+      "url": "https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead",
+      "record_type": "unidentified"
+    },
+    {
+      "name": "san_mateo_unidentified",
+      "kind": "san_mateo_unidentified",
+      "enabled": true,
+      "notes": "San Mateo County (CA) Coroner's 'Unidentified Persons' pages (John Doe / Jane Doe) — found 2026-12-03 continuing the search for more CA unidentified-persons data (after CA DOJ's 7, Sacramento's 43, Orange County's 45). Same HTML-scraping-exception justification as orange_county_unidentified (see goel/ingest/san_mateo.py's module docstring and goel/ingest/fetch.py's ALLOWED_HOSTS entry). VERIFIED 2026-12-03: 25 cases (22 John Does + 3 Jane Does) across two listing pages, each with exactly one stable detail URL (no duplicate-URL dedup needed, unlike Orange County). Field labels and value formats vary between cases (Gender vs Sex, feet-inches vs plain 'Unknown' heights, prose age ranges) — handled with case-insensitive field matching and defensive parsing rather than assuming one canonical format.",
+      "url": "https://www.smcgov.org/coroner/john-doe",
+      "record_type": "unidentified"
+    }
+  ]
+}

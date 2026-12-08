@@ -67,3 +67,98 @@ def test_date_ordering_penalizes_remains_found_before_disappearance():
     result = score_pair(m, u)
     date_exp = next(e for e in result.explanations if e.field == "date")
     assert date_exp.score == 0.0
+
+
+def test_cross_state_pair_scores_much_lower_than_an_otherwise_identical_same_state_pair():
+    # The whole reason location carries real weight (see scoring.py's
+    # WEIGHTS comment): with thousands of records on each side, sex/age/
+    # race alone coincide often enough that a weak cross-state pair must
+    # not casually clear the same bar as a same-state one.
+    def record(record_type, state):
+        return PersonRecord(
+            source="test", source_case_id=state, record_type=record_type,
+            physical=PhysicalDescription(sex=Sex.MALE, age_min=30, age_max=35, race_ethnicity="White"),
+            event=CaseEvent(state=state),
+        )
+
+    same_state = score_pair(record(RecordType.MISSING, "TX"), record(RecordType.UNIDENTIFIED, "TX"))
+    diff_state = score_pair(record(RecordType.MISSING, "TX"), record(RecordType.UNIDENTIFIED, "OR"))
+
+    assert same_state.total_score > diff_state.total_score
+    assert diff_state.total_score < 0.65  # below the default min_score threshold on its own
+
+
+def test_sex_race_and_location_alone_do_not_produce_a_high_score():
+    # Regression test: found via a real end-to-end run against CA DOJ data
+    # where most missing-person records aren't enriched with a detail page
+    # yet, so age/height/weight/date are all still unknown. Before this
+    # fix, score_pair normalized by weight actually used, so a pair with
+    # only sex+race+location filled in (all low-cardinality fields that
+    # coincide often on their own — 2 sexes, a handful of race categories,
+    # one state) scored a perfect 1.00, identical to a pair that had
+    # actually been checked against age/height/weight/date and passed.
+    def record(record_type):
+        return PersonRecord(
+            source="test", source_case_id="1", record_type=record_type,
+            physical=PhysicalDescription(sex=Sex.FEMALE, race_ethnicity="White"),
+            event=CaseEvent(state="CA"),
+        )
+
+    result = score_pair(record(RecordType.MISSING), record(RecordType.UNIDENTIFIED))
+    assert result.total_score == 0.0
+
+
+def test_grossly_different_height_disqualifies_the_pair():
+    # Regression test: found via a real end-to-end run — an infant missing
+    # in 1986 (26in/22lb) scored 0.65 against adult skeletal remains
+    # (62-68in) because height is only weighted 0.07, letting
+    # location+sex+date carry a physically impossible pair over threshold.
+    m = make_record(RecordType.MISSING, sex=Sex.MALE, height_in_min=26, height_in_max=26)
+    u = make_record(RecordType.UNIDENTIFIED, sex=Sex.MALE, height_in_min=62, height_in_max=68)
+    result = score_pair(m, u)
+    assert result.total_score == 0.0
+
+
+def test_location_is_the_single_largest_weight():
+    from goel.match.scoring import WEIGHTS
+
+    assert WEIGHTS["location"] == max(WEIGHTS.values())
+
+
+def test_weight_is_scored_as_a_range_overlap():
+    m = make_record(RecordType.MISSING, weight_lb_min=150, weight_lb_max=160)
+    u = make_record(RecordType.UNIDENTIFIED, weight_lb_min=155, weight_lb_max=165)
+    result = score_pair(m, u)
+    weight_exp = next(e for e in result.explanations if e.field == "weight")
+    assert weight_exp.score > 0.5
+
+    far_u = make_record(RecordType.UNIDENTIFIED, weight_lb_min=250, weight_lb_max=260)
+    far_result = score_pair(m, far_u)
+    far_exp = next(e for e in far_result.explanations if e.field == "weight")
+    assert far_exp.score == 0.0
+
+
+def test_hair_and_eye_color_use_lenient_word_overlap():
+    m = make_record(RecordType.MISSING, hair_color="Brown", eye_color="Blue")
+    exact = make_record(RecordType.UNIDENTIFIED, hair_color="Brown", eye_color="Blue")
+    result = score_pair(m, exact)
+    hair_exp = next(e for e in result.explanations if e.field == "hair_color")
+    eye_exp = next(e for e in result.explanations if e.field == "eye_color")
+    assert hair_exp.score == 1.0
+    assert eye_exp.score == 1.0
+
+    # multi-word source value ("BLOND OR STRAWBERRY") still credits a
+    # shared word rather than failing an exact-string match
+    messy = make_record(RecordType.UNIDENTIFIED, hair_color="BLOND OR BROWN", eye_color="Green")
+    messy_result = score_pair(m, messy)
+    messy_hair = next(e for e in messy_result.explanations if e.field == "hair_color")
+    messy_eye = next(e for e in messy_result.explanations if e.field == "eye_color")
+    assert messy_hair.score > 0.0  # "brown" is shared
+    assert messy_eye.score == 0.0  # no shared words at all
+
+
+def test_hair_and_eye_color_absent_on_either_side_are_excluded_not_zero():
+    m = make_record(RecordType.MISSING, hair_color="Brown")
+    u = make_record(RecordType.UNIDENTIFIED)  # no hair_color at all
+    result = score_pair(m, u)
+    assert "hair_color" not in {e.field for e in result.explanations}
