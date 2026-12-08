@@ -7,38 +7,6 @@
 
   "sources": [
     {
-      "name": "cook_county_me_unidentified",
-      "kind": "cook_county_me_unidentified",
-      "enabled": false,
-      "notes": "Cook County (IL) Medical Examiner 'Unidentified Persons' dataset, on the county's Socrata open-data portal. VERIFIED 2026-11-30 with a real fetch (pasted by the repo owner from a browser, not guessed) — see goel/ingest/cook_county.py's module docstring for the confirmed sample response and tests/test_cook_county.py for the fixture. This dataset packs age/height/hair/weight into free-text fields rather than one clean field each, so this adapter is dedicated code (goel.ingest.cook_county.CookCountyUnidentifiedAdapter), not a generic field_map — there's nothing to configure here beyond enabled/disabled. DISABLED 2026-12-01: project scope narrowed to California only — IL/OR data was producing mostly coincidental cross-state noise, not real leads. Code and fixture kept in case multi-state matching is revisited later.",
-      "url": "https://datacatalog.cookcountyil.gov/resource/y8dh-5w5c.json",
-      "record_type": "unidentified"
-    },
-    {
-      "name": "cook_county_me_unclaimed",
-      "kind": "open_feed_json",
-      "enabled": false,
-      "notes": "Cook County (IL) Medical Examiner 'Unclaimed Persons' dataset — same portal, same caveats as cook_county_me_unidentified above. Resource id jmub-3h99 confirmed via search-result URL (datacatalog.cookcountyil.gov/dataset/Medical-Examiner-Unclaimed-Persons/jmub-3h99); field_map is an unverified guess. These cases ARE identified (name known) but unclaimed by next-of-kin, hence record_type 'unclaimed' — see goel/schema.py's RecordType.UNCLAIMED for why that's excluded from identity-matching but still stored. Verify: curl -s 'https://datacatalog.cookcountyil.gov/resource/jmub-3h99.json?$limit=1' | python3 -m json.tool",
-      "url": "https://datacatalog.cookcountyil.gov/resource/jmub-3h99.json",
-      "record_type": "unclaimed",
-      "field_map": {
-        "case_id": "case_number",
-        "name": "decedent_name",
-        "sex": "gender",
-        "race_ethnicity": "race",
-        "event_date": "date_of_death",
-        "location_text": "residence_city"
-      }
-    },
-    {
-      "name": "oregon_missing_persons",
-      "kind": "oregon_missing_persons",
-      "enabled": false,
-      "notes": "Oregon's statewide Missing Persons dataset ('Missing Person View (updated)'), on the state's Socrata open-data portal. VERIFIED 2026-11-30 with a real fetch (this session had genuine network access, not just search results) — 1154 active records at verification time. See goel/ingest/oregon.py's module docstring for why this needed dedicated code: no case id field at all (we derive one), two different ages given (we use the span between them), and a few records use 01/01/1970 as a placeholder for 'no date on file'. DISABLED 2026-12-01: project scope narrowed to California only — IL/OR data was producing mostly coincidental cross-state noise, not real leads. Code and fixture kept in case multi-state matching is revisited later.",
-      "url": "https://data.oregon.gov/resource/8dwn-u8av.json",
-      "record_type": "missing"
-    },
-    {
       "name": "namus",
       "kind": "open_feed_json",
       "enabled": false,

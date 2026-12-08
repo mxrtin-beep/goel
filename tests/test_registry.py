@@ -60,8 +60,8 @@ def test_every_enabled_source_host_is_allowlisted():
     # Enabling a source in config and allowlisting its host in fetch.py
     # are supposed to be the same decision (README's "Turning on a real
     # source") — this catches the two drifting apart, instead of asserting
-    # nothing is ever enabled (which stopped being true once Cook County's
-    # Unidentified Persons dataset was verified).
+    # nothing is ever enabled (which stopped being true once the first
+    # real source was verified).
     from urllib.parse import urlparse
 
     from goel.ingest.fetch import ALLOWED_HOSTS

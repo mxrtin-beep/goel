@@ -117,29 +117,32 @@ to act on it once you're ready:
 2. Pick a mechanism:
    - **Actual open feed** (an API meant for machine consumption, e.g. a
      government Socrata/CKAN portal): add an entry to `config/sources.json`
-     with `"kind": "open_feed_json"` and a `field_map` (see the disabled
-     `cook_county_me_unidentified` template entry).
+     with `"kind": "open_feed_json"` and a `field_map`.
    - **Manual export** (the only option for a source that gates bulk
      access but lets you search/export through its own UI, or a records
      custodian who sends you a file): drop a `.json`/`.csv` file — shaped
      per `goel/ingest/base.py`'s `NORMALIZED_SHAPE_DOC` — in
      `data/manual_exports/`. No config or code change needed.
-   - **NamUs specifically**: its public site is searchable by anyone, but
-     bulk/automated access is gated behind a "trusted external client"
-     data-import partnership with NamUs/OJP (sponsored account,
-     server-to-server agreement) — see the `namus` template entry in
-     `config/sources.json`. There's no self-serve API to wire up here; if
-     you get that partnership, a new adapter using those credentials is
-     the next real piece of work, or use permitted manual exports today.
+   - **NamUs specifically**: its public site is searchable by anyone, and
+     bulk/automated access through NamUs/OJP's own formal "trusted
+     external client" data-import partnership is still the properly
+     sanctioned path (see the `namus` template entry in
+     `config/sources.json`). Short of that: `scripts/fetch_namus_ca_unidentified.py`
+     fetches California's Unidentified Persons cases from the same
+     public, unauthenticated JSON API NamUs's own case pages use
+     client-side, and writes a manual export — run it yourself (it's
+     deliberately a plain script, not something Goel's own pipeline
+     invokes: see its module docstring for why, which comes down to
+     `api.ojp.gov/robots.txt` explicitly disallowing AI-agent user
+     agents specifically, not generic automation). Re-run it periodically
+     to refresh; it isn't wired into the daily workflow.
 3. **Verify the field_map against the live response**, not just the URL.
    Every `open_feed_json` template entry in `config/sources.json` includes
    a `Verify: curl ...` command in its `notes` — run it and compare the
    keys it prints against the entry's `field_map` values. Nothing in this
    repo has been fetched from inside this codebase (see caveat above), so
-   treat every template's `field_map` as an unverified guess, including
-   the two Cook County entries (`cook_county_me_unidentified`,
-   `cook_county_me_unclaimed`) — their resource ids were confirmed real
-   via search-result URLs, but their exact field names were not.
+   treat every template's `field_map` as an unverified guess until you've
+   checked it against a live response.
 4. Add the source's hostname to `goel/ingest/fetch.py`'s `ALLOWED_HOSTS`
    with a one-line note on why it's permitted — `PoliteFetcher` refuses to
    fetch any host not listed there, on purpose. `robots.txt` is still

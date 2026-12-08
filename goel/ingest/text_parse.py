@@ -2,13 +2,14 @@
 Small, shared text-parsing helpers for ingest adapters whose source data
 packs facts into government-form-style strings rather than clean typed
 fields — "5' 11''" for height, "M"/"F"/"U" for sex, that kind of thing.
-Pulled out here once two adapters (Cook County, Oregon) needed the same
-logic, rather than copy-pasted per adapter.
+Pulled out here once more than one adapter needed the same logic, rather
+than copy-pasted per adapter.
 
 Each function is defensive: bad or unexpected input returns None/"unknown"
 rather than raising, because one source record with a typo shouldn't be
-able to take down an adapter's entire run (see goel/ingest/cook_county.py
-and oregon.py for the per-record skip-on-error pattern this complements).
+able to take down an adapter's entire run (see e.g.
+goel/ingest/orange_county.py or san_mateo.py for the per-record
+skip-on-error pattern this complements).
 """
 
 from __future__ import annotations

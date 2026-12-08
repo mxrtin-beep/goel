@@ -40,23 +40,6 @@ from urllib.robotparser import RobotFileParser
 # Hostname -> short note on why it's permitted. See the module docstring
 # for what adding an entry here means and commits you to.
 ALLOWED_HOSTS: dict[str, str] = {
-    "datacatalog.cookcountyil.gov": (
-        "Public Socrata open-data portal run by Cook County, IL — a "
-        "government API published specifically for programmatic reuse of "
-        "public records, the same purpose this project serves. Confirmed "
-        "with a real fetch on 2026-11-30 (the repo owner pasted a live "
-        "response; see goel/ingest/cook_county.py). Only the Unidentified "
-        "Persons dataset (config/sources.json's cook_county_me_unidentified) "
-        "is enabled so far — the Unclaimed Persons one is still an "
-        "unverified template."
-    ),
-    "data.oregon.gov": (
-        "Public Socrata open-data portal run by the State of Oregon — "
-        "same basis as Cook County above. Confirmed with a real fetch on "
-        "2026-11-30 (a direct request from this session, which turned "
-        "out to have genuine network access) against the 'Missing Person "
-        "View (updated)' dataset; see goel/ingest/oregon.py."
-    ),
     "oag.ca.gov": (
         "California Department of Justice — Missing and Unidentified "
         "Persons program. NOT a JSON API: a server-rendered state "
