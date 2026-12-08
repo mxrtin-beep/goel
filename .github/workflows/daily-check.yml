@@ -62,7 +62,7 @@ jobs:
           key: orange-county-detail-cache
 
       - name: Run daily ingest + match
-        run: python -m goel.cli daily --db data/goel.db
+        run: python -m goel.cli daily
 
       - name: Commit updated database + reports if anything changed
         run: |
