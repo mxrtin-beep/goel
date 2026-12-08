@@ -124,13 +124,19 @@ to act on it once you're ready:
      custodian who sends you a file): drop a `.json`/`.csv` file — shaped
      per `goel/ingest/base.py`'s `NORMALIZED_SHAPE_DOC` — in
      `data/manual_exports/`. No config or code change needed.
-   - **NamUs specifically**: its public site is searchable by anyone, but
-     bulk/automated access is gated behind a "trusted external client"
-     data-import partnership with NamUs/OJP (sponsored account,
-     server-to-server agreement) — see the `namus` template entry in
-     `config/sources.json`. There's no self-serve API to wire up here; if
-     you get that partnership, a new adapter using those credentials is
-     the next real piece of work, or use permitted manual exports today.
+   - **NamUs specifically**: its public site is searchable by anyone, and
+     bulk/automated access through NamUs/OJP's own formal "trusted
+     external client" data-import partnership is still the properly
+     sanctioned path (see the `namus` template entry in
+     `config/sources.json`). Short of that: `scripts/fetch_namus_ca_unidentified.py`
+     fetches California's Unidentified Persons cases from the same
+     public, unauthenticated JSON API NamUs's own case pages use
+     client-side, and writes a manual export — run it yourself (it's
+     deliberately a plain script, not something Goel's own pipeline
+     invokes: see its module docstring for why, which comes down to
+     `api.ojp.gov/robots.txt` explicitly disallowing AI-agent user
+     agents specifically, not generic automation). Re-run it periodically
+     to refresh; it isn't wired into the daily workflow.
 3. **Verify the field_map against the live response**, not just the URL.
    Every `open_feed_json` template entry in `config/sources.json` includes
    a `Verify: curl ...` command in its `notes` — run it and compare the
