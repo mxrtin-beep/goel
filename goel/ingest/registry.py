@@ -26,12 +26,10 @@ from pathlib import Path
 
 from goel.ingest.base import JsonFileAdapter, SourceAdapter
 from goel.ingest.ca_doj import CaliforniaMissingPersonsAdapter, CaliforniaUnidentifiedAdapter
-from goel.ingest.cook_county import CookCountyUnidentifiedAdapter
 from goel.ingest.csv_file import CsvFileAdapter
 from goel.ingest.fetch import PoliteFetcher
 from goel.ingest.open_feed import OpenFeedAdapter
 from goel.ingest.orange_county import OrangeCountyUnidentifiedAdapter
-from goel.ingest.oregon import OregonMissingPersonsAdapter
 from goel.ingest.sacramento import SacramentoUnidentifiedAdapter
 from goel.ingest.san_mateo import SanMateoUnidentifiedAdapter
 from goel.schema import RecordType
@@ -51,20 +49,6 @@ def _build_open_feed_json(entry: dict, fetcher: PoliteFetcher) -> OpenFeedAdapte
         list_path=entry.get("list_path"),
         constants=entry.get("constants", {}),
     )
-
-
-def _build_cook_county_unidentified(entry: dict, fetcher: PoliteFetcher) -> CookCountyUnidentifiedAdapter:
-    kwargs = {"fetcher": fetcher}
-    if entry.get("url"):
-        kwargs["url"] = entry["url"]
-    return CookCountyUnidentifiedAdapter(**kwargs)
-
-
-def _build_oregon_missing_persons(entry: dict, fetcher: PoliteFetcher) -> OregonMissingPersonsAdapter:
-    kwargs = {"fetcher": fetcher}
-    if entry.get("url"):
-        kwargs["url"] = entry["url"]
-    return OregonMissingPersonsAdapter(**kwargs)
 
 
 def _build_ca_doj_unidentified(entry: dict, fetcher: PoliteFetcher) -> CaliforniaUnidentifiedAdapter:
@@ -95,8 +79,6 @@ def _build_san_mateo_unidentified(entry: dict, fetcher: PoliteFetcher) -> SanMat
 
 
 _KIND_BUILDERS["open_feed_json"] = _build_open_feed_json
-_KIND_BUILDERS["cook_county_me_unidentified"] = _build_cook_county_unidentified
-_KIND_BUILDERS["oregon_missing_persons"] = _build_oregon_missing_persons
 _KIND_BUILDERS["ca_doj_unidentified"] = _build_ca_doj_unidentified
 _KIND_BUILDERS["ca_doj_missing"] = _build_ca_doj_missing
 _KIND_BUILDERS["sacramento_unidentified"] = _build_sacramento_unidentified

@@ -117,8 +117,7 @@ to act on it once you're ready:
 2. Pick a mechanism:
    - **Actual open feed** (an API meant for machine consumption, e.g. a
      government Socrata/CKAN portal): add an entry to `config/sources.json`
-     with `"kind": "open_feed_json"` and a `field_map` (see the disabled
-     `cook_county_me_unidentified` template entry).
+     with `"kind": "open_feed_json"` and a `field_map`.
    - **Manual export** (the only option for a source that gates bulk
      access but lets you search/export through its own UI, or a records
      custodian who sends you a file): drop a `.json`/`.csv` file — shaped
@@ -142,10 +141,8 @@ to act on it once you're ready:
    a `Verify: curl ...` command in its `notes` — run it and compare the
    keys it prints against the entry's `field_map` values. Nothing in this
    repo has been fetched from inside this codebase (see caveat above), so
-   treat every template's `field_map` as an unverified guess, including
-   the two Cook County entries (`cook_county_me_unidentified`,
-   `cook_county_me_unclaimed`) — their resource ids were confirmed real
-   via search-result URLs, but their exact field names were not.
+   treat every template's `field_map` as an unverified guess until you've
+   checked it against a live response.
 4. Add the source's hostname to `goel/ingest/fetch.py`'s `ALLOWED_HOSTS`
    with a one-line note on why it's permitted — `PoliteFetcher` refuses to
    fetch any host not listed there, on purpose. `robots.txt` is still

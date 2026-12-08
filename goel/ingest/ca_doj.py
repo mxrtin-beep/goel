@@ -239,8 +239,8 @@ _LAST_SEEN_CITY_PATTERN = re.compile(r"last seen on [^.]*? in ([A-Za-z\s.'-]+?)\
 
 def _compute_age(dob_iso: str | None, as_of_iso: str | None) -> int | None:
     """Exact age at `as_of_iso` from an exact date of birth — more precise
-    than the age *ranges* Cook County/Oregon give, since we have a real
-    DOB here. Deliberately NOT computed against today's date when
+    than an age *range* alone, since we have a real DOB here. Deliberately
+    NOT computed against today's date when
     as_of_iso is unknown: for a case that's been open for years, "age
     today" is a materially different (and wrong) basis for matching
     against remains that may have been found long ago."""
