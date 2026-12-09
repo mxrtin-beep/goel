@@ -22,6 +22,40 @@ def test_sex_mismatch_scores_zero_on_that_field():
     assert sex_exp.score == 0.0
 
 
+def test_known_sex_mismatch_disqualifies_the_pair_even_with_strong_other_evidence():
+    """A known sex mismatch is physically impossible for the same person
+    — same category of hard disqualify as a grossly-mismatched height —
+    not just one weak sub-score among several that overwhelming
+    agreement elsewhere could outweigh. This also means
+    goel/match/pipeline.py can safely skip known-mismatched pairs
+    entirely before calling score_pair, rather than scoring every pair
+    and discarding the ones that land at 0 — that bucketing is only
+    correct because this is a hard disqualify, so don't relax this
+    without revisiting that pipeline optimization too."""
+    m = make_record(
+        RecordType.MISSING,
+        sex=Sex.MALE,
+        age_min=30, age_max=30,
+        height_in_min=70, height_in_max=70,
+        weight_lb_min=180, weight_lb_max=180,
+        race_ethnicity="White",
+        hair_color="Brown",
+        eye_color="Blue",
+    )
+    u = make_record(
+        RecordType.UNIDENTIFIED,
+        sex=Sex.FEMALE,
+        age_min=30, age_max=30,
+        height_in_min=70, height_in_max=70,
+        weight_lb_min=180, weight_lb_max=180,
+        race_ethnicity="White",
+        hair_color="Brown",
+        eye_color="Blue",
+    )
+    result = score_pair(m, u)
+    assert result.total_score == 0.0
+
+
 def test_missing_data_does_not_crash_and_is_excluded_from_score():
     m = make_record(RecordType.MISSING)  # nothing filled in
     u = make_record(RecordType.UNIDENTIFIED)

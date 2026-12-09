@@ -94,10 +94,21 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
 
     m, u = missing.physical, unidentified.physical
 
-    # Sex: hard mismatch is a strong negative signal, not just "no points"
+    # Sex: a known mismatch is physically impossible for the same
+    # person — same category of hard disqualify as the height-gap check
+    # below, not just a weak negative sub-score. (It used to be scored
+    # as 0 and left in the weighted sum, which is inconsistent with that
+    # stated reasoning — fixed 2026-12-09, see
+    # test_known_sex_mismatch_disqualifies_the_pair.) This also means
+    # goel/match/pipeline.py can safely skip known-mismatched pairs
+    # before calling score_pair at all, which is where the real
+    # performance win is: it's what makes pairs provably unscoreable,
+    # not just unlikely to score well.
     if m.sex != "unknown" and u.sex != "unknown":
-        s = 1.0 if m.sex == u.sex else 0.0
-        add("sex", s, f"{m.sex.value} vs {u.sex.value}")
+        if m.sex != u.sex:
+            explanations.append(MatchExplanation("sex", 0.0, f"{m.sex.value} vs {u.sex.value}"))
+            return MatchResult(missing, unidentified, 0.0, explanations)
+        add("sex", 1.0, f"{m.sex.value} vs {u.sex.value}")
 
     age_score = _range_overlap_score(m.age_min, m.age_max, u.age_min, u.age_max)
     add("age", age_score, f"age {m.age_min}-{m.age_max} vs {u.age_min}-{u.age_max}")
