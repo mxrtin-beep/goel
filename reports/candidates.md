@@ -1,13 +1,13 @@
 # Goel candidate review report
 
-Generated: 2026-12-03
+Generated: 2026-12-09
 
 **These are unverified, AI-generated leads for human review only.**
 They are not identifications. Do not contact families or make public
 claims based on this report. Verified matches must go through NamUs,
 the relevant medical examiner/coroner, or law enforcement.
 
-131 candidate pair(s) above threshold.
+145 candidate pair(s) above threshold.
 
 ## Candidate 1: score 1.00
 
@@ -132,6 +132,46 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ## Candidate 7: score 1.00
 
+- **Missing person**: `ca_doj_missing:171814663 Vehicles: Red Honda CRV, Make: Honda Model: CRV Color: Red Missing Persons: Juan Carlos Ayala Henriquez AKA: Juan Carlos Ayala` — https://oag.ca.gov/missing/person/juan-carlos-ayala-henriquez
+- **Unidentified person**: `sacramento_unidentified:12-1549` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-12-1549-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- weight: 1.00 — weight 150-150lb vs 150-150lb
+- race_ethnicity: 1.00 — Hispanic vs Hispanic
+- hair_color: 1.00 — Black vs Black
+- eye_color: 1.00 — Brown vs Brown
+- location: 1.00 — CA vs CA
+
+**Missing person narrative:** Reported missing to Los Angeles Police Department.
+
+**Unidentified person narrative:** Found dead in Wilton shortly after 1:30 am on April 2, 2012 from multiple gunshot wounds. If you have any information to the identity of this person, please contact the Sacramento County Coroner&#39;s Office at 916-874-9320 or via email at DeputyCoroner&#64;saccounty.gov
+
+---
+
+## Candidate 8: score 1.00
+
+- **Missing person**: `ca_doj_missing:12-1485 AKA: Waldo Hernandez` — https://oag.ca.gov/missing/person/usbaldo-arvizu-hernandez
+- **Unidentified person**: `sacramento_unidentified:12-1549` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-12-1549-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- weight: 1.00 — weight 150-150lb vs 150-150lb
+- race_ethnicity: 1.00 — Hispanic vs Hispanic
+- hair_color: 1.00 — Black vs Black
+- eye_color: 1.00 — Brown vs Brown
+- location: 1.00 — CA vs CA
+
+**Missing person narrative:** Reported missing to El Dorado County Sheriffs Department.
+
+**Unidentified person narrative:** Found dead in Wilton shortly after 1:30 am on April 2, 2012 from multiple gunshot wounds. If you have any information to the identity of this person, please contact the Sacramento County Coroner&#39;s Office at 916-874-9320 or via email at DeputyCoroner&#64;saccounty.gov
+
+---
+
+## Candidate 9: score 1.00
+
 - **Missing person**: `ca_doj_missing:811834603` — https://oag.ca.gov/missing/person/cheryl-lynn-hall
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
 
@@ -147,7 +187,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 8: score 1.00
+## Candidate 10: score 1.00
 
 - **Missing person**: `ca_doj_missing:816045` — https://oag.ca.gov/missing/person/stacey-ann-arras
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -164,7 +204,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 9: score 1.00
+## Candidate 11: score 1.00
 
 - **Missing person**: `ca_doj_missing:790291417` — https://oag.ca.gov/missing/person/michael-charles-causley
 - **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
@@ -182,7 +222,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 10: score 1.00
+## Candidate 12: score 1.00
 
 - **Missing person**: `ca_doj_missing:81-39342 AKA: Brandi Hammon, Brandy Hammon` — https://oag.ca.gov/missing/person/teresa-faye-hammon
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -199,7 +239,61 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 11: score 1.00
+## Candidate 13: score 1.00
+
+- **Missing person**: `ca_doj_missing:13-9171` — https://oag.ca.gov/missing/person/tommy-houghland
+- **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- race_ethnicity: 1.00 — White vs White
+- location: 1.00 — CA vs CA
+- date: 0.98 — 1978-07-14 vs 1979-03-04 (233d)
+
+**Missing person narrative:** Reported missing to Sacramento Police Department.
+
+**Unidentified person narrative:** Bones were found by dogs in Rio Vista. Dental x-rays are on file.
+
+---
+
+## Candidate 14: score 1.00
+
+- **Missing person**: `ca_doj_missing:13-9186` — https://oag.ca.gov/missing/person/richard-houghland-0
+- **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- race_ethnicity: 1.00 — White vs White
+- location: 1.00 — CA vs CA
+- date: 0.98 — 1978-07-14 vs 1979-03-04 (233d)
+
+**Missing person narrative:** Reported missing to Sacramento Police Department.
+
+**Unidentified person narrative:** Bones were found by dogs in Rio Vista. Dental x-rays are on file.
+
+---
+
+## Candidate 15: score 1.00
+
+- **Missing person**: `ca_doj_missing:13-9186` — https://oag.ca.gov/missing/person/richard-houghland-0
+- **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- hair_color: 1.00 — Brown vs Brown
+- location: 1.00 — CA vs CA
+- date: 0.97 — 1978-07-14 vs 1979-08-08 (390d)
+
+**Missing person narrative:** Reported missing to Sacramento Police Department.
+
+**Unidentified person narrative:** This man&#39;s skeletal remains were found south of the American River near Hwy 160. Fingerprints could not be taken.
+
+---
+
+## Candidate 16: score 1.00
 
 - **Missing person**: `ca_doj_missing:77-0745410 AKA: Phillip Logan` — https://oag.ca.gov/missing/person/ronald-phillip-gold
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -217,7 +311,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 12: score 1.00
+## Candidate 17: score 1.00
 
 - **Missing person**: `ca_doj_missing:13015620 AKA: Cindy May Jones` — https://oag.ca.gov/missing/person/cindy-may-brown
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -234,7 +328,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 13: score 0.99
+## Candidate 18: score 0.99
 
 - **Missing person**: `ca_doj_missing:00161011` — https://oag.ca.gov/missing/person/elizabeth-ann-allen
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -251,7 +345,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 14: score 0.99
+## Candidate 19: score 0.99
 
 - **Missing person**: `ca_doj_missing:98-C-3365` — https://oag.ca.gov/missing/person/lisa-jane-borden
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -268,7 +362,24 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 15: score 0.99
+## Candidate 20: score 0.99
+
+- **Missing person**: `ca_doj_missing:791749541 AKA: Adrianne Gilliam` — https://oag.ca.gov/missing/person/adrianne-johnson
+- **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — female vs female
+- location: 1.00 — CA vs CA
+- date: 0.94 — 1979-06-23 vs 1981-09-14 (814d)
+
+**Missing person narrative:** Reported missing to San Jose Police Department.
+
+**Unidentified person narrative:** Multiple bones, including a portion of the skull, were found by children playing at the American River near Cristmill .
+
+---
+
+## Candidate 21: score 0.99
 
 - **Missing person**: `ca_doj_missing:763037334` — https://oag.ca.gov/missing/person/steven-downes
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -286,7 +397,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 16: score 0.99
+## Candidate 22: score 0.99
 
 - **Missing person**: `ca_doj_missing:96-5393` — https://oag.ca.gov/missing/person/matthew-glen-anderson-0
 - **Unidentified person**: `sacramento_unidentified:00-04624` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-00-04624-unidentified-deceased-person.html
@@ -305,7 +416,24 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 17: score 0.99
+## Candidate 23: score 0.99
+
+- **Missing person**: `ca_doj_missing:13-9105 Vehicles: Blue 1965 Pontiac LeMans, California 254SBI Year: 1965 Make: Pontiac Model: LeMans Color: Blue License Plate: 254SBI State: California Missing Persons: Norma Louise Houghland AKA: Norma Louise Briggs` — https://oag.ca.gov/missing/person/norma-louise-houghland
+- **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — female vs female
+- location: 1.00 — CA vs CA
+- date: 0.92 — 1978-07-14 vs 1981-09-14 (1158d)
+
+**Missing person narrative:** Reported missing to Sacramento Police Department.
+
+**Unidentified person narrative:** Multiple bones, including a portion of the skull, were found by children playing at the American River near Cristmill .
+
+---
+
+## Candidate 24: score 0.99
 
 - **Missing person**: `ca_doj_missing:763037334` — https://oag.ca.gov/missing/person/steven-downes
 - **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
@@ -323,7 +451,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 18: score 0.99
+## Candidate 25: score 0.99
 
 - **Missing person**: `ca_doj_missing:78-5476` — https://oag.ca.gov/missing/person/sandra-kaye-butler
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -340,7 +468,61 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 19: score 0.98
+## Candidate 26: score 0.99
+
+- **Missing person**: `ca_doj_missing:75-0991014` — https://oag.ca.gov/missing/person/daniel-gerald-hoffer
+- **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- race_ethnicity: 1.00 — White vs White
+- location: 1.00 — CA vs CA
+- date: 0.91 — 1975-05-28 vs 1979-03-04 (1376d)
+
+**Missing person narrative:** Reported missing to Los Angeles County Sheriffs Department.
+
+**Unidentified person narrative:** Bones were found by dogs in Rio Vista. Dental x-rays are on file.
+
+---
+
+## Candidate 27: score 0.98
+
+- **Missing person**: `ca_doj_missing:75-0991014` — https://oag.ca.gov/missing/person/daniel-gerald-hoffer
+- **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- hair_color: 1.00 — Brown vs Brown
+- location: 1.00 — CA vs CA
+- date: 0.90 — 1975-05-28 vs 1979-08-08 (1533d)
+
+**Missing person narrative:** Reported missing to Los Angeles County Sheriffs Department.
+
+**Unidentified person narrative:** This man&#39;s skeletal remains were found south of the American River near Hwy 160. Fingerprints could not be taken.
+
+---
+
+## Candidate 28: score 0.98
+
+- **Missing person**: `ca_doj_missing:170282` — https://oag.ca.gov/missing/person/steven-lee-hixson
+- **Unidentified person**: `sacramento_unidentified:21-00253` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-21-00253-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- race_ethnicity: 1.00 — White vs White
+- location: 1.00 — CA vs CA
+- date: 0.89 — 2017-03-01 vs 2021-09-01 (1645d)
+
+**Missing person narrative:** Reported missing to Trinity County Sheriff's Department.
+
+**Unidentified person narrative:** On January 9, 2021 skeletonized remains were found in a homeless encampment located down the embankment off the eastbound Highway 80 approximately 20 yards west of the Riverside Ave/Auburn Blvd exit. A thorough search of the encampment yielded no identification. The remains were examined by a Forensic Anthropologist who concluded the decedent was a Caucasian Male between 40 to 65 years of age. His stature was approximately 5ft. 9in. to 6ft. 4in. The decedent had likely died 4 months to 1 year prior to discovery. The cause and manner of death are Undetermined. A forensic artist has created sketches suitable for public dissemination. Please see the attached sketches of the unidentified man. If you have any information to the identity of this person, please contact the Sacramento County Coroner&#39;s Office at 916-874-9320 or via email at DeputyCoroner&#64;saccounty.gov .
+
+---
+
+## Candidate 29: score 0.98
 
 - **Missing person**: `ca_doj_missing:8822689 AKA: Geraldine Tootle` — https://oag.ca.gov/missing/person/theresa-elizabeth-baxter
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -357,7 +539,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 20: score 0.98
+## Candidate 30: score 0.98
 
 - **Missing person**: `ca_doj_missing:880305858` — https://oag.ca.gov/missing/person/alexander-ferguson
 - **Unidentified person**: `sacramento_unidentified:93-02412` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-93-02412-unidentified-deceased-person.html
@@ -375,7 +557,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 21: score 0.98
+## Candidate 31: score 0.98
 
 - **Missing person**: `ca_doj_missing:041056355 AKA: David Bartholemew` — https://oag.ca.gov/missing/person/martin-keith-burleson
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -393,7 +575,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 22: score 0.98
+## Candidate 32: score 0.98
 
 - **Missing person**: `ca_doj_missing:95087102 AKA: Kimberly Harper` — https://oag.ca.gov/missing/person/kimberly-cozort
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -410,7 +592,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 23: score 0.98
+## Candidate 33: score 0.98
 
 - **Missing person**: `ca_doj_missing:041056355 AKA: David Bartholemew` — https://oag.ca.gov/missing/person/martin-keith-burleson
 - **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
@@ -428,7 +610,24 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 24: score 0.98
+## Candidate 34: score 0.98
+
+- **Missing person**: `ca_doj_missing:10000297` — https://oag.ca.gov/missing/person/eileen-francis-hynson
+- **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — female vs female
+- location: 1.00 — CA vs CA
+- date: 0.87 — 1976-06-01 vs 1981-09-14 (1931d)
+
+**Missing person narrative:** Reported missing to Napa County Sheriffs Department.
+
+**Unidentified person narrative:** Multiple bones, including a portion of the skull, were found by children playing at the American River near Cristmill .
+
+---
+
+## Candidate 35: score 0.98
 
 - **Missing person**: `ca_doj_missing:d50333` — https://oag.ca.gov/missing/person/charles-howard-bolter
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -446,7 +645,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 25: score 0.98
+## Candidate 36: score 0.98
 
 - **Missing person**: `ca_doj_missing:140944322 AKA: Steven Craig Cunningham, Raymond A Harder` — https://oag.ca.gov/missing/person/milton-ray-hawkins
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -464,7 +663,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 26: score 0.98
+## Candidate 37: score 0.98
 
 - **Missing person**: `ca_doj_missing:11800985` — https://oag.ca.gov/missing/person/steven-lewis-ericson
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -482,7 +681,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 27: score 0.98
+## Candidate 38: score 0.98
 
 - **Missing person**: `ca_doj_missing:d50333` — https://oag.ca.gov/missing/person/charles-howard-bolter
 - **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
@@ -500,7 +699,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 28: score 0.97
+## Candidate 39: score 0.97
 
 - **Missing person**: `ca_doj_missing:710153109` — https://oag.ca.gov/missing/person/richard-boldon
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -518,7 +717,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 29: score 0.97
+## Candidate 40: score 0.97
 
 - **Missing person**: `ca_doj_missing:140944322 AKA: Steven Craig Cunningham, Raymond A Harder` — https://oag.ca.gov/missing/person/milton-ray-hawkins
 - **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
@@ -536,7 +735,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 30: score 0.97
+## Candidate 41: score 0.97
 
 - **Missing person**: `ca_doj_missing:95-087100` — https://oag.ca.gov/missing/person/joyce-elizabeth-harper
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -553,7 +752,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 31: score 0.97
+## Candidate 42: score 0.97
 
 - **Missing person**: `ca_doj_missing:1400135 AKA: Tiffany Felkey` — https://oag.ca.gov/missing/person/tiffany-doyle
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -570,7 +769,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 32: score 0.97
+## Candidate 43: score 0.97
 
 - **Missing person**: `ca_doj_missing:C7412529` — https://oag.ca.gov/missing/person/sandra-lee-davis
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -587,7 +786,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 33: score 0.97
+## Candidate 44: score 0.97
 
 - **Missing person**: `ca_doj_missing:031002674` — https://oag.ca.gov/missing/person/greg-prescott-farmer
 - **Unidentified person**: `sacramento_unidentified:93-02412` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-93-02412-unidentified-deceased-person.html
@@ -606,7 +805,25 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 34: score 0.97
+## Candidate 45: score 0.97
+
+- **Missing person**: `ca_doj_missing:700255` — https://oag.ca.gov/missing/person/charles-l-hollingsworth
+- **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- race_ethnicity: 1.00 — White vs White
+- location: 1.00 — CA vs CA
+- date: 0.79 — 1970-10-17 vs 1979-03-04 (3060d)
+
+**Missing person narrative:** Reported missing to South Lake Tahoe Police Department.
+
+**Unidentified person narrative:** Bones were found by dogs in Rio Vista. Dental x-rays are on file.
+
+---
+
+## Candidate 46: score 0.97
 
 - **Missing person**: `ca_doj_missing:710153109` — https://oag.ca.gov/missing/person/richard-boldon
 - **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
@@ -624,7 +841,24 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 35: score 0.97
+## Candidate 47: score 0.97
+
+- **Missing person**: `ca_doj_missing:15-51386 AKA: Marie Inez Montalbo, Marie Inez Montalvo` — https://oag.ca.gov/missing/person/mary-inez-hoy
+- **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — female vs female
+- location: 1.00 — CA vs CA
+- date: 0.81 — 1974-01-01 vs 1981-09-14 (2813d)
+
+**Missing person narrative:** Reported missing to Buena Park Police Department.
+
+**Unidentified person narrative:** Multiple bones, including a portion of the skull, were found by children playing at the American River near Cristmill .
+
+---
+
+## Candidate 48: score 0.97
 
 - **Missing person**: `ca_doj_missing:000216021` — https://oag.ca.gov/missing/person/peter-joseph-bonick
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -642,7 +876,25 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 36: score 0.97
+## Candidate 49: score 0.97
+
+- **Missing person**: `ca_doj_missing:700255` — https://oag.ca.gov/missing/person/charles-l-hollingsworth
+- **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
+
+**Why this was flagged:**
+
+- sex: 1.00 — male vs male
+- hair_color: 1.00 — Brown vs Brown
+- location: 1.00 — CA vs CA
+- date: 0.78 — 1970-10-17 vs 1979-08-08 (3217d)
+
+**Missing person narrative:** Reported missing to South Lake Tahoe Police Department.
+
+**Unidentified person narrative:** This man&#39;s skeletal remains were found south of the American River near Hwy 160. Fingerprints could not be taken.
+
+---
+
+## Candidate 50: score 0.97
 
 - **Missing person**: `ca_doj_missing:19-996` — https://oag.ca.gov/missing/person/earl-lee-dannels
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -660,7 +912,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 37: score 0.97
+## Candidate 51: score 0.97
 
 - **Missing person**: `ca_doj_missing:07017109` — https://oag.ca.gov/missing/person/rose-lena-cole
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -677,9 +929,9 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 38: score 0.96
+## Candidate 52: score 0.96
 
-- **Missing person**: `ca_doj_missing:1-22185` — https://oag.ca.gov/missing/person/alfred-james-grimes
+- **Missing person**: `ca_doj_missing:1-22185` — https://oag.ca.gov/missing/person/sammy-lloyd-jackson
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
 
 **Why this was flagged:**
@@ -689,13 +941,13 @@ the relevant medical examiner/coroner, or law enforcement.
 - location: 1.00 — CA vs CA
 - date: 0.74 — 1968-12-14 vs 1979-03-04 (3732d)
 
-**Missing person narrative:** Reported missing to Monterey County Sheriff's Department.
+**Missing person narrative:** Reported missing to Monterey County sheriffs Department.
 
 **Unidentified person narrative:** Bones were found by dogs in Rio Vista. Dental x-rays are on file.
 
 ---
 
-## Candidate 39: score 0.96
+## Candidate 53: score 0.96
 
 - **Missing person**: `ca_doj_missing:19-996` — https://oag.ca.gov/missing/person/earl-lee-dannels
 - **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
@@ -713,9 +965,9 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 40: score 0.96
+## Candidate 54: score 0.96
 
-- **Missing person**: `ca_doj_missing:1-22185` — https://oag.ca.gov/missing/person/alfred-james-grimes
+- **Missing person**: `ca_doj_missing:1-22185` — https://oag.ca.gov/missing/person/sammy-lloyd-jackson
 - **Unidentified person**: `sacramento_unidentified:79-01343` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-01343-unidentified-deceased-person.html
 
 **Why this was flagged:**
@@ -725,13 +977,13 @@ the relevant medical examiner/coroner, or law enforcement.
 - location: 1.00 — CA vs CA
 - date: 0.73 — 1968-12-14 vs 1979-08-08 (3889d)
 
-**Missing person narrative:** Reported missing to Monterey County Sheriff's Department.
+**Missing person narrative:** Reported missing to Monterey County sheriffs Department.
 
 **Unidentified person narrative:** This man&#39;s skeletal remains were found south of the American River near Hwy 160. Fingerprints could not be taken.
 
 ---
 
-## Candidate 41: score 0.96
+## Candidate 55: score 0.96
 
 - **Missing person**: `ca_doj_missing:06-82237` — https://oag.ca.gov/missing/person/ingrid-angela-anderson-0
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -748,7 +1000,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 42: score 0.96
+## Candidate 56: score 0.96
 
 - **Missing person**: `ca_doj_missing:7112652` — https://oag.ca.gov/missing/person/denise-kathleen-anderson
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -765,7 +1017,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 43: score 0.96
+## Candidate 57: score 0.96
 
 - **Missing person**: `ca_doj_missing:880305858` — https://oag.ca.gov/missing/person/alexander-ferguson
 - **Unidentified person**: `sacramento_unidentified:00-04624` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-00-04624-unidentified-deceased-person.html
@@ -783,7 +1035,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 44: score 0.95
+## Candidate 58: score 0.95
 
 - **Missing person**: `ca_doj_missing:SO0500339` — https://oag.ca.gov/missing/person/christopher-gale
 - **Unidentified person**: `sacramento_unidentified:21-00253` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-21-00253-unidentified-deceased-person.html
@@ -802,7 +1054,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 45: score 0.95
+## Candidate 59: score 0.95
 
 - **Missing person**: `ca_doj_missing:073525` — https://oag.ca.gov/missing/person/james-dwyer-bordenkircher
 - **Unidentified person**: `sacramento_unidentified:79-00447` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-79-00447-unidentified-deceased-person.html
@@ -820,7 +1072,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 46: score 0.95
+## Candidate 60: score 0.95
 
 - **Missing person**: `ca_doj_missing:090372734 AKA: Ann Bernice Burns` — https://oag.ca.gov/missing/person/ann-bernice-duncan
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -837,7 +1089,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 47: score 0.95
+## Candidate 61: score 0.95
 
 - **Missing person**: `ca_doj_missing:031002674` — https://oag.ca.gov/missing/person/greg-prescott-farmer
 - **Unidentified person**: `sacramento_unidentified:00-04624` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-00-04624-unidentified-deceased-person.html
@@ -856,7 +1108,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 48: score 0.95
+## Candidate 62: score 0.95
 
 - **Missing person**: `ca_doj_missing:021731205` — https://oag.ca.gov/missing/person/dixie-arensen
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -873,7 +1125,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 49: score 0.94
+## Candidate 63: score 0.94
 
 - **Missing person**: `ca_doj_missing:11651807` — https://oag.ca.gov/missing/person/lynn-marjorie-bandringa
 - **Unidentified person**: `sacramento_unidentified:81-01564` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-81-01564-unidentified-deceased-person.html
@@ -890,7 +1142,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 50: score 0.94
+## Candidate 64: score 0.94
 
 - **Missing person**: `ca_doj_missing:21030558 AKA: Robin Rae Templeton, Robin White` — https://oag.ca.gov/missing/person/robin-rae-fairbanks
 - **Unidentified person**: `sacramento_unidentified:83-01347` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-83-01347-unidentified-deceased-person.html
@@ -910,7 +1162,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 51: score 0.94
+## Candidate 65: score 0.94
 
 - **Missing person**: `ca_doj_missing:86-40939` — https://oag.ca.gov/missing/person/edward-amador
 - **Unidentified person**: `sacramento_unidentified:86-03367` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-86-03367-unidentified-deceased-person.html
@@ -932,7 +1184,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 52: score 0.93
+## Candidate 66: score 0.93
 
 - **Missing person**: `ca_doj_missing:80-51930` — https://oag.ca.gov/missing/person/anthony-mario-bryant
 - **Unidentified person**: `sacramento_unidentified:82-00854` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-82-00854-unidentified-deceased-person.html
@@ -954,7 +1206,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 53: score 0.93
+## Candidate 67: score 0.93
 
 - **Missing person**: `ca_doj_missing:07R11283` — https://oag.ca.gov/missing/person/jose-guillermo-coria
 - **Unidentified person**: `sacramento_unidentified:12-1549` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-12-1549-unidentified-deceased-person.html
@@ -976,7 +1228,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 54: score 0.93
+## Candidate 68: score 0.93
 
 - **Missing person**: `ca_doj_missing:2605280832 AKA: Carlos Avalos Jr.` — https://oag.ca.gov/missing/person/carlos-avalos
 - **Unidentified person**: `orange_county_unidentified:88-05308-LY` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does-1
@@ -997,7 +1249,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 55: score 0.93
+## Candidate 69: score 0.93
 
 - **Missing person**: `ca_doj_missing:151701` — https://oag.ca.gov/missing/person/isabella-aurora-chaidez
 - **Unidentified person**: `orange_county_unidentified:06-00704-KI` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/jane-does/06
@@ -1018,7 +1270,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 56: score 0.93
+## Candidate 70: score 0.93
 
 - **Missing person**: `ca_doj_missing:2019-00037676` — https://oag.ca.gov/missing/person/jesus-antonio-cota-mendoza
 - **Unidentified person**: `orange_county_unidentified:77-04646-KR` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does/77
@@ -1039,7 +1291,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 57: score 0.93
+## Candidate 71: score 0.93
 
 - **Missing person**: `ca_doj_missing:916192 AKA: Jaime Rodrigo Daza` — https://oag.ca.gov/missing/person/jaime-r-daza
 - **Unidentified person**: `orange_county_unidentified:88-05308-LY` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does-1
@@ -1060,7 +1312,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 58: score 0.93
+## Candidate 72: score 0.93
 
 - **Missing person**: `ca_doj_missing:9200693 AKA: Jose Cipres Diaz, Jose Cipres Diaz` — https://oag.ca.gov/missing/person/jose-de-jesus-diaz
 - **Unidentified person**: `orange_county_unidentified:92-00691-SU` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does-8
@@ -1081,7 +1333,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 59: score 0.93
+## Candidate 73: score 0.93
 
 - **Missing person**: `ca_doj_missing:071002459` — https://oag.ca.gov/missing/person/francisco-flores
 - **Unidentified person**: `orange_county_unidentified:92-00691-SU` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does-8
@@ -1102,7 +1354,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 60: score 0.93
+## Candidate 74: score 0.93
 
 - **Missing person**: `ca_doj_missing:SCSO24-001446` — https://oag.ca.gov/missing/person/yuri-andrade
 - **Unidentified person**: `sacramento_unidentified:03-01210` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-03-01210-unidentified-deceased-person.html
@@ -1122,7 +1374,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 61: score 0.93
+## Candidate 75: score 0.93
 
 - **Missing person**: `ca_doj_missing:03-5793` — https://oag.ca.gov/missing/person/shane-m-anest
 - **Unidentified person**: `sacramento_unidentified:03-01210` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-03-01210-unidentified-deceased-person.html
@@ -1142,7 +1394,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 62: score 0.93
+## Candidate 76: score 0.93
 
 - **Missing person**: `ca_doj_missing:8731621 AKA: Robert Louis Harrison, Robert J. Lyons` — https://oag.ca.gov/missing/person/robert-louis-arcaris
 - **Unidentified person**: `sacramento_unidentified:03-01210` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-03-01210-unidentified-deceased-person.html
@@ -1162,7 +1414,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 63: score 0.93
+## Candidate 77: score 0.93
 
 - **Missing person**: `ca_doj_missing:191109513` — https://oag.ca.gov/missing/person/jason-paul-bennett
 - **Unidentified person**: `sacramento_unidentified:77-00217` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-77-00217-unidentified-deceased-person.html
@@ -1182,7 +1434,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 64: score 0.93
+## Candidate 78: score 0.93
 
 - **Missing person**: `ca_doj_missing:17171423` — https://oag.ca.gov/missing/person/david-anthony-boykin
 - **Unidentified person**: `sacramento_unidentified:03-01210` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-03-01210-unidentified-deceased-person.html
@@ -1202,7 +1454,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 65: score 0.93
+## Candidate 79: score 0.93
 
 - **Missing person**: `ca_doj_missing:99-145407` — https://oag.ca.gov/missing/person/corin-p-brackelsberg
 - **Unidentified person**: `sacramento_unidentified:77-00217` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-77-00217-unidentified-deceased-person.html
@@ -1222,7 +1474,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 66: score 0.93
+## Candidate 80: score 0.93
 
 - **Missing person**: `ca_doj_missing:NDMBBJ401` — https://oag.ca.gov/missing/person/bruce-jeremy-burgess
 - **Unidentified person**: `sacramento_unidentified:03-01210` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-03-01210-unidentified-deceased-person.html
@@ -1242,7 +1494,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 67: score 0.93
+## Candidate 81: score 0.93
 
 - **Missing person**: `ca_doj_missing:1211838` — https://oag.ca.gov/missing/person/john-butler
 - **Unidentified person**: `sacramento_unidentified:77-00217` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-77-00217-unidentified-deceased-person.html
@@ -1262,7 +1514,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 68: score 0.93
+## Candidate 82: score 0.93
 
 - **Missing person**: `ca_doj_missing:D03280043 AKA: Jim Parrneli, James Scott Taranelli` — https://oag.ca.gov/missing/person/james-scott-butler
 - **Unidentified person**: `sacramento_unidentified:77-00217` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-77-00217-unidentified-deceased-person.html
@@ -1282,7 +1534,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 69: score 0.93
+## Candidate 83: score 0.93
 
 - **Missing person**: `ca_doj_missing:039700337` — https://oag.ca.gov/missing/person/daniel-bradley-carver
 - **Unidentified person**: `sacramento_unidentified:03-01210` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-03-01210-unidentified-deceased-person.html
@@ -1302,7 +1554,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 70: score 0.92
+## Candidate 84: score 0.92
 
 - **Missing person**: `ca_doj_missing:84-3090917` — https://oag.ca.gov/missing/person/leonard-lee-burhans
 - **Unidentified person**: `sacramento_unidentified:83-02614` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-83-02614-unidentified-deceased-person.html
@@ -1322,7 +1574,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 71: score 0.92
+## Candidate 85: score 0.92
 
 - **Missing person**: `ca_doj_missing:84-3090917` — https://oag.ca.gov/missing/person/leonard-lee-burhans
 - **Unidentified person**: `sacramento_unidentified:86-00503` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-86-00503-unidentified-deceased-person.html
@@ -1342,7 +1594,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 72: score 0.92
+## Candidate 86: score 0.92
 
 - **Missing person**: `ca_doj_missing:84-0823291` — https://oag.ca.gov/missing/person/james-arthur-bohannon
 - **Unidentified person**: `sacramento_unidentified:83-02614` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-83-02614-unidentified-deceased-person.html
@@ -1362,7 +1614,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 73: score 0.92
+## Candidate 87: score 0.92
 
 - **Missing person**: `ca_doj_missing:84-0823291` — https://oag.ca.gov/missing/person/james-arthur-bohannon
 - **Unidentified person**: `sacramento_unidentified:86-00503` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-86-00503-unidentified-deceased-person.html
@@ -1382,7 +1634,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 74: score 0.92
+## Candidate 88: score 0.92
 
 - **Missing person**: `ca_doj_missing:97-3315` — https://oag.ca.gov/missing/person/janie-june-coe
 - **Unidentified person**: `sacramento_unidentified:98-04705` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-98-04705-unidentified-deceased-person.html
@@ -1402,7 +1654,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 75: score 0.92
+## Candidate 89: score 0.92
 
 - **Missing person**: `ca_doj_missing:24-28915 Vehicles: Silver 2017 Nissan Frontier, California 63446P3 Year: 2017 Make: Nissan Model: Frontier Color: Silver License Plate: 63446P3 Vehicle ID: 1N6AD0ER3HN751914 State: California Missing Persons: Salvador Acosta AKA: Salvador Acosta Dealba, Salvador Acosta De Alba` — https://oag.ca.gov/missing/person/salvador-acosta
 - **Unidentified person**: `sacramento_unidentified:12-1549` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-12-1549-unidentified-deceased-person.html
@@ -1422,7 +1674,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 76: score 0.92
+## Candidate 90: score 0.92
 
 - **Missing person**: `ca_doj_missing:24-28915 Vehicles: Silver 2017 Nissan Frontier, California 63446P3 Year: 2017 Make: Nissan Model: Frontier Color: Silver License Plate: 63446P3 Vehicle ID: 1N6AD0ER3HN751914 State: California Missing Persons: Salvador Acosta AKA: Salvador Acosta Dealba, Salvador Acosta De Alba` — https://oag.ca.gov/missing/person/salvador-acosta
 - **Unidentified person**: `sacramento_unidentified:86-03367` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-86-03367-unidentified-deceased-person.html
@@ -1442,7 +1694,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 77: score 0.92
+## Candidate 91: score 0.92
 
 - **Missing person**: `ca_doj_missing:SD051224018` — https://oag.ca.gov/missing/person/geoffrey-penfield-adair
 - **Unidentified person**: `sacramento_unidentified:86-02147` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-86-02147-unidentified-deceased-person.html
@@ -1462,7 +1714,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 78: score 0.92
+## Candidate 92: score 0.92
 
 - **Missing person**: `ca_doj_missing:200035900 AKA: Diana Alejandre, Tiffany Alvarez, Diana Rose Garcia-Gonzalez, Diana Rose Gonzalez, Diana Rose Garcia` — https://oag.ca.gov/missing/person/diana-rose-alejandre
 - **Unidentified person**: `sacramento_unidentified:83-01347` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-83-01347-unidentified-deceased-person.html
@@ -1482,7 +1734,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 79: score 0.92
+## Candidate 93: score 0.92
 
 - **Missing person**: `ca_doj_missing:200035900 AKA: Diana Alejandre, Tiffany Alvarez, Diana Rose Garcia-Gonzalez, Diana Rose Gonzalez, Diana Rose Garcia` — https://oag.ca.gov/missing/person/diana-rose-alejandre
 - **Unidentified person**: `sacramento_unidentified:89-01556` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-89-01556-unidentified-deceased-person.html
@@ -1502,7 +1754,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 80: score 0.92
+## Candidate 94: score 0.92
 
 - **Missing person**: `ca_doj_missing:99015322 AKA: Donald Cruz, Jose Francisco Cardoza, Jose Francisco Vallecillo` — https://oag.ca.gov/missing/person/donald-marcelino-alvarez-vallecillo
 - **Unidentified person**: `sacramento_unidentified:12-1549` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-12-1549-unidentified-deceased-person.html
@@ -1522,7 +1774,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 81: score 0.92
+## Candidate 95: score 0.92
 
 - **Missing person**: `ca_doj_missing:93-1105` — https://oag.ca.gov/missing/person/roger-anderson
 - **Unidentified person**: `sacramento_unidentified:86-02147` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-86-02147-unidentified-deceased-person.html
@@ -1542,7 +1794,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 82: score 0.87
+## Candidate 96: score 0.87
 
 - **Missing person**: `ca_doj_missing:202304449 AKA: Bailey Fayearlene Blunt, Bailey Faye Aralene Blunt, Bailey Faye Arlene Blunt` — https://oag.ca.gov/missing/person/bailey-faye-blunt
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1563,7 +1815,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 83: score 0.80
+## Candidate 97: score 0.80
 
 - **Missing person**: `ca_doj_missing:200035900 AKA: Diana Alejandre, Tiffany Alvarez, Diana Rose Garcia-Gonzalez, Diana Rose Gonzalez, Diana Rose Garcia` — https://oag.ca.gov/missing/person/diana-rose-alejandre
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1584,7 +1836,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 84: score 0.80
+## Candidate 98: score 0.80
 
 - **Missing person**: `ca_doj_missing:80-20915` — https://oag.ca.gov/missing/person/beverly-ann-bealer
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1607,7 +1859,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 85: score 0.79
+## Candidate 99: score 0.79
 
 - **Missing person**: `ca_doj_missing:D--201590018 AKA: Dia Abrams` — https://oag.ca.gov/missing/person/lydia-kenshalo-abrams
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1629,7 +1881,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 86: score 0.79
+## Candidate 100: score 0.79
 
 - **Missing person**: `ca_doj_missing:80-16304 AKA: Bettina Minna Antone, Betty Antone , M. Tina Armstrong` — https://oag.ca.gov/missing/person/bettina-minnie-antone
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1651,7 +1903,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 87: score 0.79
+## Candidate 101: score 0.79
 
 - **Missing person**: `ca_doj_missing:242040325` — https://oag.ca.gov/missing/person/janay-siera-anderson
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1673,7 +1925,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 88: score 0.79
+## Candidate 102: score 0.79
 
 - **Missing person**: `ca_doj_missing:CH25-03633` — https://oag.ca.gov/missing/person/kala-abshire
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1695,7 +1947,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 89: score 0.77
+## Candidate 103: score 0.77
 
 - **Missing person**: `ca_doj_missing:21121537` — https://oag.ca.gov/missing/person/denise-bellafiore
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1716,7 +1968,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 90: score 0.77
+## Candidate 104: score 0.77
 
 - **Missing person**: `ca_doj_missing:13119670 AKA: Laticice Lacole Johnson, Nakishia Hill` — https://oag.ca.gov/missing/person/latrice-belton
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1737,7 +1989,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 91: score 0.77
+## Candidate 105: score 0.77
 
 - **Missing person**: `ca_doj_missing:9562173 AKA: Naquisi` — https://oag.ca.gov/missing/person/noquisi-ama-blossom
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1758,7 +2010,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 92: score 0.77
+## Candidate 106: score 0.77
 
 - **Missing person**: `ca_doj_missing:89-0031584 AKA: Lynne Deneen Everett` — https://oag.ca.gov/missing/person/lynne-deneen-berg
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1780,7 +2032,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 93: score 0.77
+## Candidate 107: score 0.77
 
 - **Missing person**: `ca_doj_missing:10221014 AKA: Amada Castaneda, Amada Trinidad` — https://oag.ca.gov/missing/person/amada-abundez
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1801,7 +2053,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 94: score 0.77
+## Candidate 108: score 0.77
 
 - **Missing person**: `ca_doj_missing:00161011` — https://oag.ca.gov/missing/person/elizabeth-ann-allen
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1824,7 +2076,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 95: score 0.76
+## Candidate 109: score 0.76
 
 - **Missing person**: `ca_doj_missing:26020731 AKA: Verlaina Laylani Baker, Shante Baker, Ashanti Baker` — https://oag.ca.gov/missing/person/verlaina-baker
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1846,7 +2098,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 96: score 0.76
+## Candidate 110: score 0.76
 
 - **Missing person**: `ca_doj_missing:1525344` — https://oag.ca.gov/missing/person/antonia-dolores-araiza
 - **Unidentified person**: `ca_doj_unidentified:89-2730` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1868,7 +2120,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 97: score 0.76
+## Candidate 111: score 0.76
 
 - **Missing person**: `ca_doj_missing:11651807` — https://oag.ca.gov/missing/person/lynn-marjorie-bandringa
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1891,7 +2143,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 98: score 0.76
+## Candidate 112: score 0.76
 
 - **Missing person**: `ca_doj_missing:2026-00010619 AKA: Latoya Tyese Allen` — https://oag.ca.gov/missing/person/latoya-allen
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1912,7 +2164,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 99: score 0.76
+## Candidate 113: score 0.76
 
 - **Missing person**: `ca_doj_missing:21121537` — https://oag.ca.gov/missing/person/denise-bellafiore
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1933,7 +2185,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 100: score 0.76
+## Candidate 114: score 0.76
 
 - **Missing person**: `ca_doj_missing:05084117` — https://oag.ca.gov/missing/person/jonne-ann-boe
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1954,7 +2206,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 101: score 0.75
+## Candidate 115: score 0.75
 
 - **Missing person**: `ca_doj_missing:20-015023` — https://oag.ca.gov/missing/person/aujonae-marie-armstrong
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1977,7 +2229,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 102: score 0.75
+## Candidate 116: score 0.75
 
 - **Missing person**: `ca_doj_missing:25-4314` — https://oag.ca.gov/missing/person/maleah-mae-bacon
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -1999,7 +2251,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 103: score 0.74
+## Candidate 117: score 0.74
 
 - **Missing person**: `ca_doj_missing:26-09468` — https://oag.ca.gov/missing/person/nyeema-marie-billbury
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2022,7 +2274,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 104: score 0.74
+## Candidate 118: score 0.74
 
 - **Missing person**: `ca_doj_missing:23-4992` — https://oag.ca.gov/missing/person/dreese-bolton
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2045,7 +2297,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 105: score 0.73
+## Candidate 119: score 0.73
 
 - **Missing person**: `ca_doj_missing:248401340 AKA: Maureen Russell Murfee` — https://oag.ca.gov/missing/person/maureen-russell-baca
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2066,7 +2318,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 106: score 0.73
+## Candidate 120: score 0.73
 
 - **Missing person**: `ca_doj_missing:15132271 AKA: Sasha Medrano, Sasha Serna` — https://oag.ca.gov/missing/person/sasha-marrie-bishop
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2087,7 +2339,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 107: score 0.73
+## Candidate 121: score 0.73
 
 - **Missing person**: `ca_doj_missing:9562173 AKA: Naquisi` — https://oag.ca.gov/missing/person/noquisi-ama-blossom
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2108,7 +2360,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 108: score 0.73
+## Candidate 122: score 0.73
 
 - **Missing person**: `ca_doj_missing:8736264` — https://oag.ca.gov/missing/person/theresa-ann-bier
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2130,7 +2382,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 109: score 0.73
+## Candidate 123: score 0.73
 
 - **Missing person**: `ca_doj_missing:SP1109049 AKA: Allison Taylor` — https://oag.ca.gov/missing/person/allison-bayliss
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2152,7 +2404,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 110: score 0.73
+## Candidate 124: score 0.73
 
 - **Missing person**: `ca_doj_missing:713709` — https://oag.ca.gov/missing/person/anna-marie-anderson
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2174,7 +2426,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 111: score 0.73
+## Candidate 125: score 0.73
 
 - **Missing person**: `ca_doj_missing:SNB1803248 AKA: Tracy Danelle Bishop` — https://oag.ca.gov/missing/person/tracy-danelle-avilez
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2196,7 +2448,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 112: score 0.72
+## Candidate 126: score 0.72
 
 - **Missing person**: `ca_doj_missing:86-15356` — https://oag.ca.gov/missing/person/paget-renee-barr
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2218,7 +2470,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 113: score 0.72
+## Candidate 127: score 0.72
 
 - **Missing person**: `ca_doj_missing:2008-18087` — https://oag.ca.gov/missing/person/marilyn-bergeron
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2240,7 +2492,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 114: score 0.71
+## Candidate 128: score 0.71
 
 - **Missing person**: `ca_doj_missing:221010211` — https://oag.ca.gov/missing/person/noamy-angulo
 - **Unidentified person**: `ca_doj_unidentified:2026-13873` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2261,7 +2513,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 115: score 0.71
+## Candidate 129: score 0.71
 
 - **Missing person**: `ca_doj_missing:181919271` — https://oag.ca.gov/missing/person/victoria-ayon-chavez
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2283,7 +2535,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 116: score 0.71
+## Candidate 130: score 0.71
 
 - **Missing person**: `ca_doj_missing:89-30478` — https://oag.ca.gov/missing/person/gerardo-aguilar
 - **Unidentified person**: `ca_doj_unidentified:96-07901-MU` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2304,7 +2556,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 117: score 0.71
+## Candidate 131: score 0.71
 
 - **Missing person**: `ca_doj_missing:26-8108` — https://oag.ca.gov/missing/person/rachel-alexander
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2326,7 +2578,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 118: score 0.71
+## Candidate 132: score 0.71
 
 - **Missing person**: `ca_doj_missing:26200150` — https://oag.ca.gov/missing/person/kiya-baca
 - **Unidentified person**: `ca_doj_unidentified:00316072` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2349,7 +2601,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 119: score 0.70
+## Candidate 133: score 0.70
 
 - **Missing person**: `ca_doj_missing:94-0556331` — https://oag.ca.gov/missing/person/julianne-bauer
 - **Unidentified person**: `ca_doj_unidentified:13-01` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2370,7 +2622,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 120: score 0.70
+## Candidate 134: score 0.70
 
 - **Missing person**: `ca_doj_missing:FG2001270` — https://oag.ca.gov/missing/person/brittany-jane-adkins
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2391,7 +2643,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 121: score 0.70
+## Candidate 135: score 0.70
 
 - **Missing person**: `ca_doj_missing:FG2001270` — https://oag.ca.gov/missing/person/brittany-jane-adkins
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2412,7 +2664,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 122: score 0.70
+## Candidate 136: score 0.70
 
 - **Missing person**: `ca_doj_missing:200035900 AKA: Diana Alejandre, Tiffany Alvarez, Diana Rose Garcia-Gonzalez, Diana Rose Gonzalez, Diana Rose Garcia` — https://oag.ca.gov/missing/person/diana-rose-alejandre
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2433,7 +2685,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 123: score 0.70
+## Candidate 137: score 0.70
 
 - **Missing person**: `ca_doj_missing:912228 AKA: Corrine Keener` — https://oag.ca.gov/missing/person/mary-corrine-amos
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2454,7 +2706,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 124: score 0.70
+## Candidate 138: score 0.70
 
 - **Missing person**: `ca_doj_missing:912228 AKA: Corrine Keener` — https://oag.ca.gov/missing/person/mary-corrine-amos
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2475,7 +2727,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 125: score 0.70
+## Candidate 139: score 0.70
 
 - **Missing person**: `ca_doj_missing:101414269 AKA: Madeline Pouliot, Madeline Larcome` — https://oag.ca.gov/missing/person/madeline-anna-babcock
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2496,7 +2748,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 126: score 0.70
+## Candidate 140: score 0.70
 
 - **Missing person**: `ca_doj_missing:101414269 AKA: Madeline Pouliot, Madeline Larcome` — https://oag.ca.gov/missing/person/madeline-anna-babcock
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2517,7 +2769,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 127: score 0.70
+## Candidate 141: score 0.70
 
 - **Missing person**: `ca_doj_missing:248401340 AKA: Maureen Russell Murfee` — https://oag.ca.gov/missing/person/maureen-russell-baca
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2538,7 +2790,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 128: score 0.70
+## Candidate 142: score 0.70
 
 - **Missing person**: `ca_doj_missing:248401340 AKA: Maureen Russell Murfee` — https://oag.ca.gov/missing/person/maureen-russell-baca
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2559,7 +2811,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 129: score 0.70
+## Candidate 143: score 0.70
 
 - **Missing person**: `ca_doj_missing:029101180 AKA: Teresa Ann Snethen, Teresa Barry` — https://oag.ca.gov/missing/person/teresa-ann-barreras
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2580,7 +2832,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 130: score 0.70
+## Candidate 144: score 0.70
 
 - **Missing person**: `ca_doj_missing:029101180 AKA: Teresa Ann Snethen, Teresa Barry` — https://oag.ca.gov/missing/person/teresa-ann-barreras
 - **Unidentified person**: `ca_doj_unidentified:1976-04631` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -2601,7 +2853,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 131: score 0.70
+## Candidate 145: score 0.70
 
 - **Missing person**: `ca_doj_missing:9007307` — https://oag.ca.gov/missing/person/charlene-elaine-barrios
 - **Unidentified person**: `ca_doj_unidentified:0501467` — https://oag.ca.gov/missing/featured-unidentified-persons
