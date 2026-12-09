@@ -82,6 +82,14 @@ def cmd_ingest(args: argparse.Namespace) -> None:
 
 def run_matching(conn, config: dict) -> tuple[list, list]:
     """Returns (all_active_candidates, new_this_run)."""
+    # Re-score every already-persisted candidate first — see
+    # db.refresh_candidate_scores's docstring for why this has to happen
+    # unconditionally, not just for pairs find_candidates() rediscovers
+    # below: otherwise a scoring-logic fix never reaches candidates that
+    # no longer qualify under it, and they keep surfacing with their old,
+    # wrong score forever.
+    db.refresh_candidate_scores(conn)
+
     records = db.load_active_records(conn)
     results = find_candidates(
         records,
