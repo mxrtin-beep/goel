@@ -18,19 +18,22 @@ from dataclasses import dataclass
 from goel.schema import PersonRecord
 
 # Tunable weights. Kept as a flat dict so they're easy to reason about and
-# adjust without touching scoring logic. Location carries real weight (and
-# a harsh same-state-or-not score below) because of simple arithmetic: a
-# pool of 1,154 missing persons against 330 unidentified persons is
-# 380,820 possible pairs, and sex/age/race alone will coincidentally align
-# on plenty of them. Most real matches are local; a cross-state pair
-# starts at a real disadvantage unless everything else lines up too.
+# adjust without touching scoring logic.
+#
+# There used to be a "location" field here (same-state scores full,
+# cross-state scores low) justified by exactly the reasoning this comment
+# used to give — but every active source is California-only (see
+# config/sources.json's 2026-12-01 scope narrowing), so every single pair
+# scored "CA vs CA" for free: a fixed 1.0 contributing nothing
+# discriminating, yet weighted at 0.28 — the single largest field. Removed
+# 2026-12-09 rather than kept as dead weight; if multi-state sources are
+# ever revisited, bring it back then, when state actually varies.
 WEIGHTS = {
     "sex": 0.14,
     "age": 0.13,
     "height": 0.07,
     "weight": 0.05,
     "race_ethnicity": 0.08,
-    "location": 0.28,
     "date": 0.08,
     "distinctive_features": 0.08,
     "hair_color": 0.05,
@@ -145,13 +148,6 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
         s = _word_overlap_score(m.eye_color, u.eye_color)
         add("eye_color", s, f"{m.eye_color} vs {u.eye_color}")
 
-    if missing.event.state and unidentified.event.state:
-        # Same state scores full; different states score low (not zero —
-        # people do cross state lines — but low enough that it takes
-        # strong agreement elsewhere to still clear a sane threshold).
-        s = 1.0 if missing.event.state == unidentified.event.state else 0.05
-        add("location", s, f"{missing.event.state} vs {unidentified.event.state}")
-
     if missing.event.event_date and unidentified.event.event_date:
         # unidentified remains are generally found on/after the missing date,
         # never meaningfully before it
@@ -173,18 +169,34 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
     # Normalize by weight actually used, so missing data doesn't silently
     # drag the score down — a pair with several fields filled in and full
     # agreement should score close to 1.0, not be capped by weight coverage.
-    # But normalization alone isn't enough: sex/race/location are
-    # low-cardinality fields (2 sexes, a handful of race categories, one
-    # state) that coincide often on their own. A pair where those are the
-    # *only* evidence (e.g. a missing-person record whose detail page
-    # hasn't been enriched yet, so age/height/weight/date are all still
-    # unknown) must not score as if it had been checked against the
-    # discriminating fields and passed — it simply hasn't been checked.
-    # Require real discriminating evidence (age, height, weight, or date)
-    # before the normalized score is trusted at all.
+    # But normalization alone isn't enough: sex/race are low-cardinality
+    # fields (2 sexes, a handful of race categories) that coincide often
+    # on their own. A pair where those are the *only* evidence (e.g. a
+    # missing-person record whose detail page hasn't been enriched yet,
+    # so age/height/weight/date are all still unknown) must not score as
+    # if it had been checked against the discriminating fields and
+    # passed — it simply hasn't been checked.
+    #
+    # One discriminating field isn't enough either — found via two real
+    # false-positive matches flagged by a human reviewer on 2026-12-09,
+    # both scoring 1.00 on sex/weight/race/hair/eye alone with a single
+    # coincidental exact-weight match (130lb and 190lb — common round
+    # numbers, not meaningfully distinguishing) as their only age/height/
+    # weight/date evidence. Both were later confirmed impossible by
+    # chronology the reviewer could see on the source sites (a missing
+    # person reported missing *after* the unidentified remains were
+    # found) that this project doesn't reliably capture as structured
+    # data to check automatically. Requiring at least two independent
+    # discriminating fields — not sex/race/hair/eye agreeing alongside a
+    # single common number — is a blunter instrument than fixing the
+    # chronology check directly, but doesn't depend on data this project
+    # doesn't consistently have, and both false positives disappear
+    # under it; see test_a_single_coincidental_weight_match_does_not_
+    # produce_a_high_score in tests/test_scoring.py for a reconstruction
+    # of one of them.
     discriminating_fields = {"age", "height", "weight", "date"}
-    has_discriminating_evidence = any(e.field in discriminating_fields for e in explanations)
-    if weight_used <= 0 or not has_discriminating_evidence:
+    discriminating_evidence_count = sum(1 for e in explanations if e.field in discriminating_fields)
+    if weight_used <= 0 or discriminating_evidence_count < 2:
         total = 0.0
     else:
         total = weighted_sum / weight_used

@@ -159,6 +159,36 @@ def test_reseeing_same_candidate_is_not_new_again(conn):
     assert new_again == []
 
 
+def test_refresh_candidate_scores_corrects_a_stale_score(conn):
+    # Regression test: upsert_candidates only ever updates a pair's score
+    # when find_candidates() hands it that pair again — a pair that no
+    # longer qualifies under newer scoring logic is never revisited, so
+    # its old, wrong score just sits in the table forever. Simulates that
+    # by inserting a pair at a stale (fake, too-high) score and real
+    # records that score_pair would currently put much lower, then
+    # checking refresh_candidate_scores actually corrects it.
+    m = make_record("src", "MP-1", RecordType.MISSING, sex=Sex.MALE, race_ethnicity="White")
+    u = make_record("src", "UP-1", RecordType.UNIDENTIFIED, sex=Sex.FEMALE, race_ethnicity="White")
+    db.upsert_records(conn, [m], source="src")
+    db.upsert_records(conn, [u], source="src")
+    stale_result = score_pair(
+        make_record("src", "MP-1", RecordType.MISSING, sex=Sex.MALE, age_min=25, age_max=30, race_ethnicity="White"),
+        make_record("src", "UP-1", RecordType.UNIDENTIFIED, sex=Sex.MALE, age_min=26, age_max=31, race_ethnicity="White"),
+    )
+    db.upsert_candidates(conn, [stale_result])
+    assert stale_result.total_score > 0.0  # sanity check the fake stored score is actually stale
+
+    changed = db.refresh_candidate_scores(conn)
+    assert changed == 1
+    row = conn.execute(
+        "SELECT score FROM candidate_matches WHERE missing_key=? AND unidentified_key=?", (m.key, u.key)
+    ).fetchone()
+    # m and u (the real stored records) are a known sex mismatch, so the
+    # real score_pair result is 0.0 — refresh must overwrite the stale
+    # stored score with this, not leave the old one in place.
+    assert row["score"] == 0.0
+
+
 def test_dismissed_candidate_excluded_from_active_list(conn):
     result = _matching_pair()
     # get_active_candidates hydrates from the records table, so (as in real

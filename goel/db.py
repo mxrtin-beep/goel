@@ -30,7 +30,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from goel.match.scoring import MatchExplanation, MatchResult
+from goel.match.scoring import MatchExplanation, MatchResult, score_pair
 from goel.schema import PersonRecord, RecordType, record_from_dict, record_to_dict
 
 SCHEMA = """
@@ -260,6 +260,48 @@ def upsert_candidates(
             )
     conn.commit()
     return new_results
+
+
+def refresh_candidate_scores(conn: sqlite3.Connection) -> int:
+    """Re-score every already-persisted candidate pair against the
+    current scoring logic, not just whatever find_candidates()
+    rediscovers this run.
+
+    upsert_candidates only ever updates a pair's stored score when that
+    pair is in the list find_candidates() hands it — which only contains
+    pairs that still clear min_score *and* fit inside top_n this run. A
+    pair that was a false positive under old scoring logic, and would
+    score 0 under new logic, is never handed back to upsert_candidates
+    once it stops qualifying — its stale (and now wrong) old score just
+    sits in the table forever, since nothing ever looks at it again.
+    Found 2026-12-09: a scoring fix that was supposed to eliminate two
+    reviewer-flagged false positives didn't change their stored
+    candidates at all, for exactly this reason. Call this before (or
+    instead of relying solely on) the find_candidates() sweep whenever
+    scoring logic changes, so existing candidates reflect it too —
+    get_active_candidates' `WHERE score >= ?` then naturally stops
+    surfacing ones that no longer qualify, with no delete needed.
+
+    Returns how many stored pairs had a score that changed."""
+    rows = conn.execute("SELECT missing_key, unidentified_key, score FROM candidate_matches").fetchall()
+    changed = 0
+    for row in rows:
+        missing = _record_by_key(conn, row["missing_key"])
+        unidentified = _record_by_key(conn, row["unidentified_key"])
+        if missing is None or unidentified is None:
+            continue  # record removed from the DB entirely; leave the stored row as-is
+        result = score_pair(missing, unidentified)
+        if result.total_score != row["score"]:
+            changed += 1
+        explanations_json = json.dumps(
+            [{"field": e.field, "score": e.score, "reason": e.reason} for e in result.explanations]
+        )
+        conn.execute(
+            "UPDATE candidate_matches SET score=?, explanations_json=? WHERE missing_key=? AND unidentified_key=?",
+            (result.total_score, explanations_json, row["missing_key"], row["unidentified_key"]),
+        )
+    conn.commit()
+    return changed
 
 
 def set_candidate_status(

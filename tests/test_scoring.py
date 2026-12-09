@@ -103,34 +103,18 @@ def test_date_ordering_penalizes_remains_found_before_disappearance():
     assert date_exp.score == 0.0
 
 
-def test_cross_state_pair_scores_much_lower_than_an_otherwise_identical_same_state_pair():
-    # The whole reason location carries real weight (see scoring.py's
-    # WEIGHTS comment): with thousands of records on each side, sex/age/
-    # race alone coincide often enough that a weak cross-state pair must
-    # not casually clear the same bar as a same-state one.
-    def record(record_type, state):
-        return PersonRecord(
-            source="test", source_case_id=state, record_type=record_type,
-            physical=PhysicalDescription(sex=Sex.MALE, age_min=30, age_max=35, race_ethnicity="White"),
-            event=CaseEvent(state=state),
-        )
-
-    same_state = score_pair(record(RecordType.MISSING, "TX"), record(RecordType.UNIDENTIFIED, "TX"))
-    diff_state = score_pair(record(RecordType.MISSING, "TX"), record(RecordType.UNIDENTIFIED, "OR"))
-
-    assert same_state.total_score > diff_state.total_score
-    assert diff_state.total_score < 0.65  # below the default min_score threshold on its own
-
-
-def test_sex_race_and_location_alone_do_not_produce_a_high_score():
+def test_sex_and_race_alone_do_not_produce_a_high_score():
     # Regression test: found via a real end-to-end run against CA DOJ data
     # where most missing-person records aren't enriched with a detail page
     # yet, so age/height/weight/date are all still unknown. Before this
     # fix, score_pair normalized by weight actually used, so a pair with
-    # only sex+race+location filled in (all low-cardinality fields that
-    # coincide often on their own — 2 sexes, a handful of race categories,
-    # one state) scored a perfect 1.00, identical to a pair that had
-    # actually been checked against age/height/weight/date and passed.
+    # only sex+race filled in (both low-cardinality fields that coincide
+    # often on their own — 2 sexes, a handful of race categories) scored a
+    # perfect 1.00, identical to a pair that had actually been checked
+    # against age/height/weight/date and passed. (This test used to
+    # include a "location" field too — removed 2026-12-09 since every
+    # active source is California-only, so it never discriminated
+    # anything; see WEIGHTS's comment in scoring.py.)
     def record(record_type):
         return PersonRecord(
             source="test", source_case_id="1", record_type=record_type,
@@ -139,6 +123,30 @@ def test_sex_race_and_location_alone_do_not_produce_a_high_score():
         )
 
     result = score_pair(record(RecordType.MISSING), record(RecordType.UNIDENTIFIED))
+    assert result.total_score == 0.0
+
+
+def test_a_single_coincidental_weight_match_does_not_produce_a_high_score():
+    # Regression test for two real false positives a human reviewer
+    # flagged on 2026-12-09, both scoring 1.00 on sex/weight/race/hair/
+    # eye alone with a single coincidental exact-weight match (a common
+    # round number, not meaningfully distinguishing) as their only real
+    # discriminating evidence — and later confirmed physically impossible
+    # by chronology visible on the source sites that this project doesn't
+    # reliably capture as structured, checkable data. Reconstructed here
+    # with the shape of one of them (sex/weight/race/hair/eye agreement,
+    # nothing else): must not score as if it had passed a real physical
+    # check, since weight is the only discriminating field and one alone
+    # isn't enough — see scoring.py's WEIGHTS-normalization comment.
+    m = make_record(
+        RecordType.MISSING, sex=Sex.FEMALE, weight_lb_min=130, weight_lb_max=130,
+        race_ethnicity="White", hair_color="Brown", eye_color="Brown",
+    )
+    u = make_record(
+        RecordType.UNIDENTIFIED, sex=Sex.FEMALE, weight_lb_min=130, weight_lb_max=130,
+        race_ethnicity="White", hair_color="Brown", eye_color="Brown",
+    )
+    result = score_pair(m, u)
     assert result.total_score == 0.0
 
 
@@ -151,12 +159,6 @@ def test_grossly_different_height_disqualifies_the_pair():
     u = make_record(RecordType.UNIDENTIFIED, sex=Sex.MALE, height_in_min=62, height_in_max=68)
     result = score_pair(m, u)
     assert result.total_score == 0.0
-
-
-def test_location_is_the_single_largest_weight():
-    from goel.match.scoring import WEIGHTS
-
-    assert WEIGHTS["location"] == max(WEIGHTS.values())
 
 
 def test_weight_is_scored_as_a_range_overlap():
