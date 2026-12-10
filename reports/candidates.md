@@ -1,6 +1,6 @@
 # Goel candidate review report
 
-Generated: 2026-12-09
+Generated: 2026-12-10
 
 **These are unverified, AI-generated leads for human review only.**
 They are not identifications. Do not contact families or make public
