@@ -131,6 +131,34 @@ def test_missing_adapter_enriches_with_real_detail_page_when_budget_allows(tmp_p
     assert majestees.event.location_text == "Hayward"
 
 
+def test_missing_adapter_recognizes_the_plural_tattoos_label_variant(tmp_path):
+    """Regression for a real false positive flagged 2026-12-10: William
+    Blanco's real detail page uses "Scars/Marks/Tattoos:" (plural) in its
+    filled-in content, but _DETAIL_LABELS only had the singular form.
+    Since that label wasn't recognized as a field boundary, "Date Last
+    Seen"'s value swallowed everything up to the next recognized label
+    ("04/30/1992 Scars/Marks/Tattoos: W tattoo on left arm"), which then
+    failed strict MM/DD/YYYY parsing and silently became None — in turn
+    breaking age computation (needs both DOB and event_date) and hiding
+    a real distinctive feature from matching entirely."""
+
+    class _StubFetcher:
+        def get(self, url):
+            return _read("detail_william_blanco.html")
+
+    adapter = CaliforniaMissingPersonsAdapter(fetcher=_StubFetcher())
+    item = {
+        "detail_path": "/missing/person/william-sigfredo-blanco",
+        "name": "William Sigfredo Blanco", "dob": None, "race": "Hispanic", "sex": "Male",
+    }
+    detail = adapter._fetch_detail("https://oag.ca.gov/missing/person/william-sigfredo-blanco")
+    record = adapter._to_record(item, detail)
+
+    assert record.event.event_date.isoformat() == "1992-04-30"
+    assert record.physical.age_min == 29
+    assert any("tattoo" in f.lower() for f in record.physical.distinctive_features)
+
+
 def test_missing_adapter_respects_the_per_run_detail_fetch_budget(tmp_path):
     fetcher = _ListingAndDetailFetcher()
     adapter = CaliforniaMissingPersonsAdapter(
