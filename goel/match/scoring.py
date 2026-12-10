@@ -121,13 +121,21 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
     )
     add("height", height_score, f"height {m.height_in_min}-{m.height_in_max}in vs {u.height_in_min}-{u.height_in_max}in")
 
-    # A gap this large (e.g. a toddler vs an adult) isn't "a mismatch on
-    # one sub-score among several" — it's physically impossible for the
-    # same person, same as a sex mismatch. Caught via a real run: an
-    # infant missing in 1986 (26in, 22lb) scored 0.65 against adult
-    # remains (62-68in) because height is only weighted 0.07 and
-    # location/sex/date carried the rest.
-    HEIGHT_GAP_DISQUALIFY_IN = 12
+    # A gap this large isn't "a mismatch on one sub-score among several"
+    # — it's physically impossible for the same person, same as a sex
+    # mismatch. Originally 12in (an infant missing in 1986, 26in, scored
+    # 0.65 against adult remains 62-68in because height is only weighted
+    # 0.07) — lowered to 4in on 2026-12-10 after a human reviewer flagged
+    # two more real false positives that 12in was too loose to catch: a
+    # 6in gap (missing 69in vs remains 57-63in) and a 7.5in gap (missing
+    # 72in vs remains 63.5-64.5in), both still scoring 1.00 since a
+    # single zeroed 0.07-weighted sub-score couldn't outweigh agreement
+    # elsewhere. A forensic height *estimate* is often already given as a
+    # multi-inch range (absorbing real measurement uncertainty on its
+    # own); a missing person's reported height is a precise, not
+    # estimated, value, so a gap beyond 4in past the compared range's
+    # edge is a real mismatch, not estimation noise.
+    HEIGHT_GAP_DISQUALIFY_IN = 4
     if None not in (m.height_in_min, m.height_in_max, u.height_in_min, u.height_in_max):
         gap = max(m.height_in_min - u.height_in_max, u.height_in_min - m.height_in_max, 0)
         if gap > HEIGHT_GAP_DISQUALIFY_IN:
@@ -148,15 +156,28 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
         s = _word_overlap_score(m.eye_color, u.eye_color)
         add("eye_color", s, f"{m.eye_color} vs {u.eye_color}")
 
+    # A buffer of a month, not zero: an estimated/rounded date on either
+    # side can land a few days to either side of the true one, but
+    # remains discovered a full season or more before someone was ever
+    # reported missing is the same category of impossible as a sex or
+    # height mismatch, not a weak negative sub-score to be outweighed by
+    # agreement elsewhere. Found via a real reviewer-flagged false
+    # positive on 2026-12-10 (missing 1992, remains found 1988) that
+    # still scored 1.00 on sex/height/weight/race/hair/eye alone.
+    DATE_ORDER_DISQUALIFY_DAYS = 30
     if missing.event.event_date and unidentified.event.event_date:
-        # unidentified remains are generally found on/after the missing date,
-        # never meaningfully before it
         delta_days = (unidentified.event.event_date - missing.event.event_date).days
-        if delta_days < -30:
-            s = 0.0
-        else:
-            years = abs(delta_days) / 365.25
-            s = max(0.0, 1.0 - years / 40.0)  # decays over ~40 years
+        if delta_days < -DATE_ORDER_DISQUALIFY_DAYS:
+            explanations.append(
+                MatchExplanation(
+                    "date", 0.0,
+                    f"{missing.event.event_date} vs {unidentified.event.event_date} ({delta_days}d) "
+                    "— remains found well before the missing date",
+                )
+            )
+            return MatchResult(missing, unidentified, 0.0, explanations)
+        years = abs(delta_days) / 365.25
+        s = max(0.0, 1.0 - years / 40.0)  # decays over ~40 years
         add("date", s, f"{missing.event.event_date} vs {unidentified.event.event_date} ({delta_days}d)")
 
     if m.distinctive_features and u.distinctive_features:

@@ -100,8 +100,8 @@ def _labeled_fields(text: str, labels: list[str], extra_stops: list[str] = ()) -
 _UP_LABELS = [
     "Estimated Date of Death", "Date of Death", "Sex", "Race", "Approximate Age", "Age",
     "Height", "Weight", "Hair", "Eyes", "Outstanding Features", "Dental", "Clothing",
-    "Jewelry", "Other Identifier", "Scars/Marks/Tattoo", "Summary", "Case #", "Contact",
-    "Download as PDF", "Sketch", "Prepared by",
+    "Jewelry", "Other Identifier", "Scars/Marks/Tattoo", "Scars/Marks/Tattoos", "Summary",
+    "Case #", "Contact", "Download as PDF", "Sketch", "Prepared by",
 ]
 _COUNTY_PATTERN = re.compile(r"([A-Z][a-z.]+(?:\s[A-Z][a-z.]+)?\s+County)")
 
@@ -178,7 +178,7 @@ class CaliforniaUnidentifiedAdapter(SourceAdapter):
         weight_min, weight_max = parse_int_range(fields.get("Weight"))
 
         features = []
-        for key in ("Outstanding Features", "Scars/Marks/Tattoo", "Jewelry", "Other Identifier"):
+        for key in ("Outstanding Features", "Scars/Marks/Tattoo", "Scars/Marks/Tattoos", "Jewelry", "Other Identifier"):
             if fields.get(key):
                 features.append(f"{key.lower()}: {fields[key]}")
         if fields.get("Clothing"):
@@ -222,7 +222,7 @@ _LISTING_ENTRY_PATTERN = re.compile(
 
 _DETAIL_LABELS = [
     "Sex", "Race", "Hair Color", "Eye Color", "Height", "Weight", "Date of Birth",
-    "Clothing", "Scars/Marks/Tattoo", "Jewelry", "Other Identifier",
+    "Clothing", "Scars/Marks/Tattoo", "Scars/Marks/Tattoos", "Jewelry", "Other Identifier",
     "Date Last Seen", "Missing Since", "Dental X-rays Available?",
     "Contact Reporting Agency", "Contact Agency", "Phone Number", "Case Number",
 ]
@@ -409,7 +409,7 @@ class CaliforniaMissingPersonsAdapter(SourceAdapter):
         age = _compute_age(dob, event_date)
 
         features = []
-        for key in ("Scars/Marks/Tattoo", "Jewelry", "Other Identifier"):
+        for key in ("Scars/Marks/Tattoo", "Scars/Marks/Tattoos", "Jewelry", "Other Identifier"):
             if detail.get(key):
                 features.append(f"{key.lower()}: {detail[key]}")
         if detail.get("Clothing"):

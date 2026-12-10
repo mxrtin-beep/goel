@@ -318,9 +318,20 @@ def set_candidate_status(
 
 
 def _record_by_key(conn: sqlite3.Connection, key: str) -> PersonRecord | None:
+    """Only returns a currently-active record — a deactivated one (its
+    source retired, or the specific case removed from a still-active
+    source) is treated exactly like one deleted outright: both
+    get_active_candidates and refresh_candidate_scores already skip a
+    pair when either side comes back None here. Before this filter, a
+    source retired months ago (e.g. Cook County / Oregon, disabled
+    2026-12-01) left its old near-1.0 candidate pairs sitting in
+    candidate_matches forever, since their records still technically
+    existed (deactivated, not deleted) — found 2026-12-10 when a human
+    reviewer saw dozens of them still in the report, half the candidates
+    that run."""
     source, source_case_id = key.split(":", 1)
     row = conn.execute(
-        "SELECT data_json FROM records WHERE source=? AND source_case_id=?",
+        "SELECT data_json FROM records WHERE source=? AND source_case_id=? AND active=1",
         (source, source_case_id),
     ).fetchone()
     return record_from_dict(json.loads(row["data_json"])) if row else None

@@ -101,6 +101,30 @@ def test_date_ordering_penalizes_remains_found_before_disappearance():
     result = score_pair(m, u)
     date_exp = next(e for e in result.explanations if e.field == "date")
     assert date_exp.score == 0.0
+    assert result.total_score == 0.0  # hard disqualify, not just a zeroed sub-score
+
+
+def test_remains_found_well_before_the_missing_date_disqualifies_the_pair_even_with_strong_other_evidence():
+    # Regression test for a real false positive a human reviewer flagged
+    # on 2026-12-10: ca_doj_missing:920720193 (missing 1992-04-30) vs
+    # orange_county_unidentified:88-04645-AK (remains found 1988-09-04,
+    # almost 4 years *before* the missing date) scored a perfect 1.00 on
+    # sex/height/weight/race/hair/eye alone — physically impossible
+    # chronology that a soft zeroed "date" sub-score couldn't outweigh.
+    m = make_record(
+        RecordType.MISSING, sex=Sex.MALE,
+        height_in_min=65, height_in_max=65, weight_lb_min=140, weight_lb_max=140,
+        race_ethnicity="Hispanic", hair_color="Brown", eye_color="Brown",
+    )
+    m.event.event_date = date(1992, 4, 30)
+    u = make_record(
+        RecordType.UNIDENTIFIED, sex=Sex.MALE,
+        height_in_min=65, height_in_max=65, weight_lb_min=140, weight_lb_max=140,
+        race_ethnicity="Hispanic", hair_color="Brown", eye_color="Brown",
+    )
+    u.event.event_date = date(1988, 9, 4)
+    result = score_pair(m, u)
+    assert result.total_score == 0.0
 
 
 def test_sex_and_race_alone_do_not_produce_a_high_score():
@@ -159,6 +183,34 @@ def test_grossly_different_height_disqualifies_the_pair():
     u = make_record(RecordType.UNIDENTIFIED, sex=Sex.MALE, height_in_min=62, height_in_max=68)
     result = score_pair(m, u)
     assert result.total_score == 0.0
+
+
+def test_a_moderate_but_real_height_gap_also_disqualifies_the_pair():
+    # Regression test for two real false positives a human reviewer
+    # flagged on 2026-12-10, both still scoring 1.00 under the old 12in
+    # threshold since a single zeroed 0.07-weighted height sub-score
+    # couldn't outweigh strong agreement elsewhere:
+    # - missing 5'9" (69in) vs remains 4'9"-5'3" (57-63in): 6in gap
+    # - missing 6'0" (72in) vs remains 5'3.5"-5'4.5" (63.5-64.5in): 7.5in gap
+    m1 = make_record(
+        RecordType.MISSING, sex=Sex.MALE, height_in_min=69, height_in_max=69,
+        weight_lb_min=160, weight_lb_max=160, race_ethnicity="White",
+    )
+    u1 = make_record(
+        RecordType.UNIDENTIFIED, sex=Sex.MALE, height_in_min=57, height_in_max=63,
+        weight_lb_min=160, weight_lb_max=160, race_ethnicity="White",
+    )
+    assert score_pair(m1, u1).total_score == 0.0
+
+    m2 = make_record(
+        RecordType.MISSING, sex=Sex.MALE, height_in_min=72, height_in_max=72,
+        weight_lb_min=170, weight_lb_max=170, race_ethnicity="White",
+    )
+    u2 = make_record(
+        RecordType.UNIDENTIFIED, sex=Sex.MALE, height_in_min=63, height_in_max=65,
+        weight_lb_min=170, weight_lb_max=170, race_ethnicity="White",
+    )
+    assert score_pair(m2, u2).total_score == 0.0
 
 
 def test_weight_is_scored_as_a_range_overlap():

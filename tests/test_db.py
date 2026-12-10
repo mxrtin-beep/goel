@@ -169,8 +169,11 @@ def test_refresh_candidate_scores_corrects_a_stale_score(conn):
     # checking refresh_candidate_scores actually corrects it.
     m = make_record("src", "MP-1", RecordType.MISSING, sex=Sex.MALE, race_ethnicity="White")
     u = make_record("src", "UP-1", RecordType.UNIDENTIFIED, sex=Sex.FEMALE, race_ethnicity="White")
-    db.upsert_records(conn, [m], source="src")
-    db.upsert_records(conn, [u], source="src")
+    # Both in one call: upsert_records deactivates any previously-active
+    # record for this source that isn't in the current call's list, so
+    # two separate single-record calls to the same source would
+    # deactivate each other's record.
+    db.upsert_records(conn, [m, u], source="src")
     stale_result = score_pair(
         make_record("src", "MP-1", RecordType.MISSING, sex=Sex.MALE, age_min=25, age_max=30, race_ethnicity="White"),
         make_record("src", "UP-1", RecordType.UNIDENTIFIED, sex=Sex.MALE, age_min=26, age_max=31, race_ethnicity="White"),
@@ -219,8 +222,7 @@ def test_set_status_rejects_unknown_status(conn):
 def test_get_active_candidates_hydrates_full_records(conn):
     m = make_record("src", "MP-1", RecordType.MISSING, sex=Sex.MALE)
     u = make_record("src", "UP-1", RecordType.UNIDENTIFIED, sex=Sex.MALE)
-    db.upsert_records(conn, [m], source="src")
-    db.upsert_records(conn, [u], source="src")
+    db.upsert_records(conn, [m, u], source="src")
     result = score_pair(m, u)
     db.upsert_candidates(conn, [result])
 
