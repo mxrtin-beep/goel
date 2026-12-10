@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+from goel.match.model import PopulationModel
 from goel.match.scoring import MatchExplanation, MatchResult, score_pair
 from goel.schema import PersonRecord, RecordType, record_from_dict, record_to_dict
 
@@ -224,6 +225,12 @@ def record_ingestion_run(
     conn.commit()
 
 
+def _explanations_json(result: MatchResult) -> str:
+    return json.dumps(
+        [{"field": e.field, "score": e.score, "reason": e.reason, "bits": e.bits} for e in result.explanations]
+    )
+
+
 def upsert_candidates(
     conn: sqlite3.Connection, results: list[MatchResult], run_at: str | None = None
 ) -> list[MatchResult]:
@@ -236,9 +243,7 @@ def upsert_candidates(
     new_results = []
     for result in results:
         mkey, ukey = result.missing.key, result.unidentified.key
-        explanations_json = json.dumps(
-            [{"field": e.field, "score": e.score, "reason": e.reason} for e in result.explanations]
-        )
+        explanations_json = _explanations_json(result)
         existing = conn.execute(
             "SELECT 1 FROM candidate_matches WHERE missing_key=? AND unidentified_key=?",
             (mkey, ukey),
@@ -262,7 +267,7 @@ def upsert_candidates(
     return new_results
 
 
-def refresh_candidate_scores(conn: sqlite3.Connection) -> int:
+def refresh_candidate_scores(conn: sqlite3.Connection, model: PopulationModel | None = None) -> int:
     """Re-score every already-persisted candidate pair against the
     current scoring logic, not just whatever find_candidates()
     rediscovers this run.
@@ -283,6 +288,7 @@ def refresh_candidate_scores(conn: sqlite3.Connection) -> int:
     surfacing ones that no longer qualify, with no delete needed.
 
     Returns how many stored pairs had a score that changed."""
+    model = model or PopulationModel(load_active_records(conn))
     rows = conn.execute("SELECT missing_key, unidentified_key, score FROM candidate_matches").fetchall()
     changed = 0
     for row in rows:
@@ -290,12 +296,10 @@ def refresh_candidate_scores(conn: sqlite3.Connection) -> int:
         unidentified = _record_by_key(conn, row["unidentified_key"])
         if missing is None or unidentified is None:
             continue  # record removed from the DB entirely; leave the stored row as-is
-        result = score_pair(missing, unidentified)
+        result = score_pair(missing, unidentified, model)
         if result.total_score != row["score"]:
             changed += 1
-        explanations_json = json.dumps(
-            [{"field": e.field, "score": e.score, "reason": e.reason} for e in result.explanations]
-        )
+        explanations_json = _explanations_json(result)
         conn.execute(
             "UPDATE candidate_matches SET score=?, explanations_json=? WHERE missing_key=? AND unidentified_key=?",
             (result.total_score, explanations_json, row["missing_key"], row["unidentified_key"]),
@@ -362,7 +366,9 @@ def get_active_candidates(
         if missing is None or unidentified is None:
             continue  # record was removed from the DB entirely, not just deactivated
         explanations = [MatchExplanation(**e) for e in json.loads(row["explanations_json"])]
-        results.append(MatchResult(missing, unidentified, row["score"], explanations))
+        results.append(
+            MatchResult(missing, unidentified, row["score"], explanations, sum(e.bits for e in explanations))
+        )
     return results
 
 

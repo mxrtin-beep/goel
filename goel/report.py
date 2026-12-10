@@ -34,7 +34,7 @@ def render_markdown(results: list[MatchResult], generated_on: date | None = None
     for i, result in enumerate(results, start=1):
         m, u = result.missing, result.unidentified
         lines += [
-            f"## Candidate {i}: score {result.total_score:.2f}",
+            f"## Candidate {i}: score {result.total_score:.2f} ({result.evidence_bits:+.1f} bits of evidence)",
             "",
             f"- **Missing person**: `{m.key}` — {m.source_url or 'no URL on file'}",
             f"- **Unidentified person**: `{u.key}` — {u.source_url or 'no URL on file'}",
@@ -43,7 +43,7 @@ def render_markdown(results: list[MatchResult], generated_on: date | None = None
             "",
         ]
         for exp in result.explanations:
-            lines.append(f"- {exp.field}: {exp.score:.2f} — {exp.reason}")
+            lines.append(f"- {exp.field}: {exp.bits:+.1f} bits — {exp.reason}")
         if m.narrative:
             lines.append(f"\n**Missing person narrative:** {m.narrative}")
         if u.narrative:

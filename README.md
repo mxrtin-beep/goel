@@ -167,12 +167,18 @@ been published.
 
 ## Deliberate scope decisions
 
-- **Matching is structured-attribute similarity, not ML/embeddings.** It's
-  a small set of interpretable sub-scores (sex, age-range overlap,
-  height-range overlap, race/ethnicity, state, date proximity, shared
-  distinctive-feature terms) combined into one score, with every sub-score
-  and its reasoning shown to the reviewer. This is intentional: a reviewer
-  needs to see *why* a pair was flagged, not just trust a number.
+- **Matching is structured-attribute similarity, not ML/embeddings, but
+  evidence-weighted.** Each field contributes *bits of evidence*:
+  agreement is worth `log2(P(agree | same person) / P(agree | unrelated
+  pair))`, with the coincidence rate measured from the records in the
+  database (`goel/match/model.py`). Both being male is worth under a bit;
+  agreeing on a narrow weight range or a rare hair colour is worth
+  several; a disagreement costs bits; a missing field contributes nothing.
+  Physically impossible pairs (sex mismatch, big height gap, remains found
+  before the disappearance) are hard-rejected. Summed bits plus a prior
+  ("a random pair is almost never a match") become a 0-1 score — the
+  estimated probability the pair is real, which is what `min_score`
+  thresholds. Every field's bits and reasoning are shown to the reviewer.
 - **`UNCLAIMED` (identity known, no next-of-kin) is stored but never
   matched.** Matching only makes sense between `MISSING` and
   `UNIDENTIFIED` — an unclaimed person already has a name. See

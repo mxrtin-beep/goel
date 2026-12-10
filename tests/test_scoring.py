@@ -60,8 +60,9 @@ def test_missing_data_does_not_crash_and_is_excluded_from_score():
     m = make_record(RecordType.MISSING)  # nothing filled in
     u = make_record(RecordType.UNIDENTIFIED)
     result = score_pair(m, u)
-    assert result.total_score == 0.0
     assert result.explanations == []
+    assert result.evidence_bits == 0.0
+    assert result.total_score < 0.001  # only the prior: no evidence either way
 
 
 def test_strong_overlap_scores_high():
@@ -84,7 +85,10 @@ def test_strong_overlap_scores_high():
         race_ethnicity="White",
     )
     result = score_pair(m, u)
-    assert result.total_score > 0.8
+    assert result.evidence_bits > 5
+    assert result.total_score > score_pair(
+        make_record(RecordType.MISSING, sex=Sex.MALE), make_record(RecordType.UNIDENTIFIED, sex=Sex.MALE)
+    ).total_score * 20
 
 
 def test_date_ordering_penalizes_remains_found_before_disappearance():
@@ -147,7 +151,7 @@ def test_sex_and_race_alone_do_not_produce_a_high_score():
         )
 
     result = score_pair(record(RecordType.MISSING), record(RecordType.UNIDENTIFIED))
-    assert result.total_score == 0.0
+    assert result.total_score < 0.05  # far below the 0.65 review threshold
 
 
 def test_a_single_coincidental_weight_match_does_not_produce_a_high_score():
@@ -171,7 +175,7 @@ def test_a_single_coincidental_weight_match_does_not_produce_a_high_score():
         race_ethnicity="White", hair_color="Brown", eye_color="Brown",
     )
     result = score_pair(m, u)
-    assert result.total_score == 0.0
+    assert result.total_score < 0.05  # far below the 0.65 review threshold
 
 
 def test_grossly_different_height_disqualifies_the_pair():
@@ -250,3 +254,80 @@ def test_hair_and_eye_color_absent_on_either_side_are_excluded_not_zero():
     u = make_record(RecordType.UNIDENTIFIED)  # no hair_color at all
     result = score_pair(m, u)
     assert "hair_color" not in {e.field for e in result.explanations}
+
+
+def _male(record_type, **kw):
+    return make_record(record_type, sex=Sex.MALE, **kw)
+
+
+def test_agreeing_on_a_common_value_is_worth_less_than_a_rare_one():
+    # Both-male is close to a coin flip; sharing a rare hair colour isn't.
+    both_male = score_pair(_male(RecordType.MISSING), _male(RecordType.UNIDENTIFIED))
+    sex_bits = both_male.explanations[0].bits
+    assert 0 < sex_bits < 1.5
+
+    common = score_pair(
+        make_record(RecordType.MISSING, hair_color="Brown"),
+        make_record(RecordType.UNIDENTIFIED, hair_color="Brown"),
+    )
+    rare = score_pair(
+        make_record(RecordType.MISSING, hair_color="Red"),
+        make_record(RecordType.UNIDENTIFIED, hair_color="Red"),
+    )
+    assert rare.evidence_bits > common.evidence_bits > 0
+
+
+def test_narrow_ranges_are_stronger_evidence_than_wide_ones():
+    narrow = score_pair(
+        make_record(RecordType.MISSING, weight_lb_min=150, weight_lb_max=152),
+        make_record(RecordType.UNIDENTIFIED, weight_lb_min=150, weight_lb_max=152),
+    )
+    wide = score_pair(
+        make_record(RecordType.MISSING, weight_lb_min=100, weight_lb_max=220),
+        make_record(RecordType.UNIDENTIFIED, weight_lb_min=100, weight_lb_max=220),
+    )
+    assert narrow.evidence_bits > wide.evidence_bits
+
+
+def test_a_disagreement_costs_evidence():
+    agree = score_pair(
+        make_record(RecordType.MISSING, age_min=30, age_max=32),
+        make_record(RecordType.UNIDENTIFIED, age_min=30, age_max=32),
+    )
+    disagree = score_pair(
+        make_record(RecordType.MISSING, age_min=30, age_max=32),
+        make_record(RecordType.UNIDENTIFIED, age_min=60, age_max=65),
+    )
+    assert agree.evidence_bits > 0 > disagree.evidence_bits
+
+
+def test_race_synonyms_agree():
+    result = score_pair(
+        make_record(RecordType.MISSING, race_ethnicity="White"),
+        make_record(RecordType.UNIDENTIFIED, race_ethnicity="CAUCASIAN"),
+    )
+    assert result.evidence_bits > 0
+
+
+def test_many_independent_agreements_clear_the_review_threshold():
+    kw = dict(
+        sex=Sex.MALE, age_min=34, age_max=36, height_in_min=74, height_in_max=75,
+        weight_lb_min=205, weight_lb_max=210, race_ethnicity="Black",
+        hair_color="Red", eye_color="Green",
+    )
+    result = score_pair(make_record(RecordType.MISSING, **kw), make_record(RecordType.UNIDENTIFIED, **kw))
+    assert result.total_score >= 0.65
+
+
+def test_fitted_model_discounts_the_majority_value():
+    from goel.match.model import PopulationModel
+
+    # A population that is ~all male makes "both male" nearly worthless;
+    # a balanced one makes it worth about a bit.
+    skewed = PopulationModel([_male(RecordType.MISSING) for _ in range(200)])
+    balanced = PopulationModel(
+        [make_record(RecordType.MISSING, sex=Sex.MALE) for _ in range(100)]
+        + [make_record(RecordType.MISSING, sex=Sex.FEMALE) for _ in range(100)]
+    )
+    m, u = _male(RecordType.MISSING), _male(RecordType.UNIDENTIFIED)
+    assert score_pair(m, u, skewed).evidence_bits < score_pair(m, u, balanced).evidence_bits
