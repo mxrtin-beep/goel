@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from goel.match.model import PopulationModel
 from goel.match.scoring import MatchResult, score_pair
 from goel.schema import PersonRecord, RecordType, Sex
 
@@ -33,7 +34,11 @@ def find_candidates(
     records: list[PersonRecord],
     min_score: float = 0.6,
     top_n: int = 50,
+    model: PopulationModel | None = None,
 ) -> list[MatchResult]:
+    # Field rarities (and the prior) are measured from the records being
+    # matched, so what counts as a coincidence tracks the actual data.
+    model = model or PopulationModel(records)
     missing = [r for r in records if r.record_type == RecordType.MISSING]
     unidentified = [r for r in records if r.record_type == RecordType.UNIDENTIFIED]
 
@@ -58,7 +63,7 @@ def find_candidates(
             candidate_buckets = (by_sex[m.physical.sex], by_sex[Sex.UNKNOWN])
         for bucket in candidate_buckets:
             for u in bucket:
-                result = score_pair(m, u)
+                result = score_pair(m, u, model)
                 if result.total_score >= min_score:
                     results.append(result)
 

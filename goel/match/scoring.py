@@ -1,59 +1,84 @@
 """
-Structured-attribute similarity scoring.
+Evidence-weighted structured-attribute scoring.
 
-This is deliberately the "dumb but transparent" v1 matcher: a handful of
-interpretable sub-scores combined into one 0-1 score, with the reasoning
-kept alongside the number. A human reviewer should always be able to see
-*why* two records were flagged, not just a black-box confidence.
+Still the "dumb but transparent" matcher: a handful of interpretable
+per-field contributions, with the reasoning kept alongside the number so a
+human reviewer can see *why* two records were flagged.
+
+How a pair is scored (see goel/match/model.py for the statistics):
+
+1. Hard disqualifiers — physically impossible pairs score 0 outright: a
+   known sex mismatch, a height gap beyond measurement noise, remains
+   found well before the person went missing.
+2. Everything else is *evidence*, measured in bits. Agreeing on a field
+   earns log2(P(agree | same person) / P(agree | unrelated pair)), so
+   agreement on something that happens by chance half the time (both
+   male) is worth ~1 bit, while agreement on a narrow weight range or a
+   rare hair colour is worth several. A field that disagrees costs bits;
+   a missing field contributes nothing.
+3. The summed bits are added to a prior ("a random pair is almost never
+   the same person", ~ -12 bits for a few thousand missing persons) and
+   squashed through a logistic into a 0-1 `total_score` — the estimated
+   probability that this pair is a real match, under the model's
+   independence assumptions. That's why many fields must agree
+   before a pair clears the review threshold, with no hand-tuned
+   "at least two discriminating fields" rule needed.
 
 Later upgrades (LLM narrative comparison, face embeddings on postmortem
-photos, geocoded distance instead of state-equality) plug in as additional
-sub-scores in `score_pair` without changing the interface.
+photos, geocoded distance) plug in as additional evidence terms in
+`score_pair` without changing the interface.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
+from goel.match.model import (
+    DATE_SLACK_DAYS,
+    DEFAULT_MODEL,
+    TOLERANCE,
+    PopulationModel,
+    bits,
+    color_tokens,
+    disagree_bits,
+    feature_tokens,
+    normalize_race,
+)
 from goel.schema import PersonRecord
 
-# Tunable weights. Kept as a flat dict so they're easy to reason about and
-# adjust without touching scoring logic.
-#
-# There used to be a "location" field here (same-state scores full,
-# cross-state scores low) justified by exactly the reasoning this comment
-# used to give — but every active source is California-only (see
-# config/sources.json's 2026-12-01 scope narrowing), so every single pair
-# scored "CA vs CA" for free: a fixed 1.0 contributing nothing
-# discriminating, yet weighted at 0.28 — the single largest field. Removed
-# 2026-12-09 rather than kept as dead weight; if multi-state sources are
-# ever revisited, bring it back then, when state actually varies.
-WEIGHTS = {
-    "sex": 0.14,
-    "age": 0.13,
-    "height": 0.07,
-    "weight": 0.05,
-    "race_ethnicity": 0.08,
-    "date": 0.08,
-    "distinctive_features": 0.08,
-    "hair_color": 0.05,
-    "eye_color": 0.04,
+# P(fields agree | the two records really are the same person) — i.e. how
+# reliable each field is, given that different people fill in sources
+# differently, hair gets dyed, weight changes, etc. Lower = a disagreement
+# is forgiven more and an agreement is worth less.
+RELIABILITY = {
+    "sex": 0.99,
+    "age": 0.85,
+    "height": 0.9,
+    "weight": 0.8,
+    "race_ethnicity": 0.9,
+    "hair_color": 0.75,
+    "eye_color": 0.85,
+    "date": 0.6,
+    "distinctive_features": 0.5,
 }
 
 
 @dataclass
 class MatchExplanation:
     field: str
-    score: float  # 0-1
+    score: float  # 0-1 similarity of the two values, for display
     reason: str
+    bits: float = 0.0  # evidence this field contributed (negative = counts against)
 
 
 @dataclass
 class MatchResult:
     missing: PersonRecord
     unidentified: PersonRecord
-    total_score: float
+    total_score: float  # 0-1, estimated probability the pair is a real match
     explanations: list[MatchExplanation]
+    evidence_bits: float = 0.0  # sum of per-field bits, before the prior
 
 
 def _range_overlap_score(a_min, a_max, b_min, b_max) -> float | None:
@@ -81,93 +106,109 @@ def _word_overlap_score(text_a: str, text_b: str) -> float:
     return min(1.0, len(overlap) / max(1, min(len(a_words), len(b_words))))
 
 
-def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult:
+def score_pair(
+    missing: PersonRecord, unidentified: PersonRecord, model: PopulationModel | None = None
+) -> MatchResult:
+    model = model or DEFAULT_MODEL
     explanations: list[MatchExplanation] = []
-    weighted_sum = 0.0
-    weight_used = 0.0
+    total_bits = 0.0
 
-    def add(field_name: str, sub_score: float | None, reason: str):
-        nonlocal weighted_sum, weight_used
-        if sub_score is None:
-            return
-        w = WEIGHTS[field_name]
-        weighted_sum += w * sub_score
-        weight_used += w
-        explanations.append(MatchExplanation(field_name, sub_score, reason))
+    def add(field_name: str, similarity: float, evidence_bits: float, reason: str):
+        nonlocal total_bits
+        total_bits += evidence_bits
+        explanations.append(MatchExplanation(field_name, similarity, reason, evidence_bits))
+
+    def result(score: float) -> MatchResult:
+        return MatchResult(missing, unidentified, score, explanations, total_bits)
 
     m, u = missing.physical, unidentified.physical
 
-    # Sex: a known mismatch is physically impossible for the same
-    # person — same category of hard disqualify as the height-gap check
-    # below, not just a weak negative sub-score. (It used to be scored
-    # as 0 and left in the weighted sum, which is inconsistent with that
-    # stated reasoning — fixed 2026-12-09, see
-    # test_known_sex_mismatch_disqualifies_the_pair.) This also means
-    # goel/match/pipeline.py can safely skip known-mismatched pairs
-    # before calling score_pair at all, which is where the real
-    # performance win is: it's what makes pairs provably unscoreable,
-    # not just unlikely to score well.
+    # Sex: a known mismatch is physically impossible for the same person
+    # — a hard disqualify, not a weak negative. goel/match/pipeline.py
+    # relies on this to skip known-mismatched pairs before scoring at all.
+    # Agreement, by contrast, is worth only the ~1 bit a coin flip gives.
     if m.sex != "unknown" and u.sex != "unknown":
         if m.sex != u.sex:
             explanations.append(MatchExplanation("sex", 0.0, f"{m.sex.value} vs {u.sex.value}"))
-            return MatchResult(missing, unidentified, 0.0, explanations)
-        add("sex", 1.0, f"{m.sex.value} vs {u.sex.value}")
+            return result(0.0)
+        add("sex", 1.0, bits(RELIABILITY["sex"], model.sex_p(m.sex.value)), f"{m.sex.value} vs {u.sex.value}")
 
-    age_score = _range_overlap_score(m.age_min, m.age_max, u.age_min, u.age_max)
-    add("age", age_score, f"age {m.age_min}-{m.age_max} vs {u.age_min}-{u.age_max}")
+    def range_evidence(field_name, lo_a, hi_a, lo_b, hi_b, unit, similarity):
+        if None in (lo_a, hi_a, lo_b, hi_b):
+            return
+        gap = max(lo_a - hi_b, lo_b - hi_a, 0)
+        # P(coincide) uses the narrower of the two ranges' view of the
+        # population: an unusually narrow range on either side is
+        # strong evidence if the other side lands inside it.
+        p = min(
+            model.interval_p(field_name, lo_a, hi_a),
+            model.interval_p(field_name, lo_b, hi_b),
+        )
+        rel = RELIABILITY[field_name]
+        agrees = gap <= TOLERANCE[field_name]
+        ev = bits(rel, p) if agrees else disagree_bits(rel, p)
+        add(field_name, similarity, ev, f"{field_name} {lo_a}-{hi_a}{unit} vs {lo_b}-{hi_b}{unit}")
 
-    height_score = _range_overlap_score(
-        m.height_in_min, m.height_in_max, u.height_in_min, u.height_in_max
+    range_evidence(
+        "age", m.age_min, m.age_max, u.age_min, u.age_max, "",
+        _range_overlap_score(m.age_min, m.age_max, u.age_min, u.age_max) or 0.0,
     )
-    add("height", height_score, f"height {m.height_in_min}-{m.height_in_max}in vs {u.height_in_min}-{u.height_in_max}in")
 
-    # A gap this large isn't "a mismatch on one sub-score among several"
-    # — it's physically impossible for the same person, same as a sex
-    # mismatch. Originally 12in (an infant missing in 1986, 26in, scored
-    # 0.65 against adult remains 62-68in because height is only weighted
-    # 0.07) — lowered to 4in on 2026-12-10 after a human reviewer flagged
-    # two more real false positives that 12in was too loose to catch: a
-    # 6in gap (missing 69in vs remains 57-63in) and a 7.5in gap (missing
-    # 72in vs remains 63.5-64.5in), both still scoring 1.00 since a
-    # single zeroed 0.07-weighted sub-score couldn't outweigh agreement
-    # elsewhere. A forensic height *estimate* is often already given as a
-    # multi-inch range (absorbing real measurement uncertainty on its
-    # own); a missing person's reported height is a precise, not
-    # estimated, value, so a gap beyond 4in past the compared range's
-    # edge is a real mismatch, not estimation noise.
+    # A height gap this large isn't "a mismatch on one field among
+    # several" — it's physically impossible for the same person, same as
+    # a sex mismatch. History: originally 12in (an infant missing in 1986,
+    # 26in, scored 0.65 against adult remains 62-68in); lowered to 4in on
+    # 2026-12-10 after a reviewer flagged real false positives with 6in
+    # and 7.5in gaps. A forensic height *estimate* is often already a
+    # multi-inch range; a missing person's reported height is a precise
+    # value, so a gap beyond 4in past the compared range's edge is a real
+    # mismatch, not estimation noise.
     HEIGHT_GAP_DISQUALIFY_IN = 4
     if None not in (m.height_in_min, m.height_in_max, u.height_in_min, u.height_in_max):
         gap = max(m.height_in_min - u.height_in_max, u.height_in_min - m.height_in_max, 0)
         if gap > HEIGHT_GAP_DISQUALIFY_IN:
-            return MatchResult(missing, unidentified, 0.0, explanations)
+            return result(0.0)
+    range_evidence(
+        "height", m.height_in_min, m.height_in_max, u.height_in_min, u.height_in_max, "in",
+        _range_overlap_score(m.height_in_min, m.height_in_max, u.height_in_min, u.height_in_max) or 0.0,
+    )
+    range_evidence(
+        "weight", m.weight_lb_min, m.weight_lb_max, u.weight_lb_min, u.weight_lb_max, "lb",
+        _range_overlap_score(m.weight_lb_min, m.weight_lb_max, u.weight_lb_min, u.weight_lb_max) or 0.0,
+    )
 
-    weight_score = _range_overlap_score(m.weight_lb_min, m.weight_lb_max, u.weight_lb_min, u.weight_lb_max)
-    add("weight", weight_score, f"weight {m.weight_lb_min}-{m.weight_lb_max}lb vs {u.weight_lb_min}-{u.weight_lb_max}lb")
+    m_race, u_race = normalize_race(m.race_ethnicity), normalize_race(u.race_ethnicity)
+    if m_race and u_race:
+        rel = RELIABILITY["race_ethnicity"]
+        if m_race == u_race:
+            ev, sim = bits(rel, model.race_p(m_race)), 1.0
+        else:
+            ev, sim = disagree_bits(rel, model.race_p_any()), 0.0
+        add("race_ethnicity", sim, ev, f"{m.race_ethnicity} vs {u.race_ethnicity}")
 
-    if m.race_ethnicity and u.race_ethnicity:
-        s = 1.0 if m.race_ethnicity.lower() == u.race_ethnicity.lower() else 0.0
-        add("race_ethnicity", s, f"{m.race_ethnicity} vs {u.race_ethnicity}")
-
-    if m.hair_color and u.hair_color:
-        s = _word_overlap_score(m.hair_color, u.hair_color)
-        add("hair_color", s, f"{m.hair_color} vs {u.hair_color}")
-
-    if m.eye_color and u.eye_color:
-        s = _word_overlap_score(m.eye_color, u.eye_color)
-        add("eye_color", s, f"{m.eye_color} vs {u.eye_color}")
+    for kind, a, b in (("hair", m.hair_color, u.hair_color), ("eye", m.eye_color, u.eye_color)):
+        a_tokens, b_tokens = color_tokens(a), color_tokens(b)
+        if not a_tokens or not b_tokens:
+            continue
+        rel = RELIABILITY[f"{kind}_color"]
+        shared = a_tokens & b_tokens
+        if shared:
+            # Credit the most common shared word — the least informative
+            # reading of an ambiguous "Brown/Gray" vs "Gray" overlap.
+            p = max(model.color_p(kind, t) for t in shared)
+            ev = bits(rel, p)
+        else:
+            ev = disagree_bits(rel, model.color_p_any(kind))
+        add(f"{kind}_color", _word_overlap_score(a, b), ev, f"{a} vs {b}")
 
     # A buffer of a month, not zero: an estimated/rounded date on either
-    # side can land a few days to either side of the true one, but
-    # remains discovered a full season or more before someone was ever
-    # reported missing is the same category of impossible as a sex or
-    # height mismatch, not a weak negative sub-score to be outweighed by
-    # agreement elsewhere. Found via a real reviewer-flagged false
-    # positive on 2026-12-10 (missing 1992, remains found 1988) that
-    # still scored 1.00 on sex/height/weight/race/hair/eye alone.
-    DATE_ORDER_DISQUALIFY_DAYS = 30
+    # side can land a few days off, but remains found a full season or
+    # more before the person was reported missing is as impossible as a
+    # sex or height mismatch (found via a reviewer-flagged false positive
+    # on 2026-12-10: missing 1992, remains found 1988).
     if missing.event.event_date and unidentified.event.event_date:
         delta_days = (unidentified.event.event_date - missing.event.event_date).days
-        if delta_days < -DATE_ORDER_DISQUALIFY_DAYS:
+        if delta_days < -DATE_SLACK_DAYS:
             explanations.append(
                 MatchExplanation(
                     "date", 0.0,
@@ -175,51 +216,28 @@ def score_pair(missing: PersonRecord, unidentified: PersonRecord) -> MatchResult
                     "— remains found well before the missing date",
                 )
             )
-            return MatchResult(missing, unidentified, 0.0, explanations)
+            return result(0.0)
         years = abs(delta_days) / 365.25
-        s = max(0.0, 1.0 - years / 40.0)  # decays over ~40 years
-        add("date", s, f"{missing.event.event_date} vs {unidentified.event.event_date} ({delta_days}d)")
+        p = model.date_p(missing.event.event_date.toordinal(), unidentified.event.event_date.toordinal())
+        add(
+            "date", max(0.0, 1.0 - years / 40.0), bits(RELIABILITY["date"], p),
+            f"{missing.event.event_date} vs {unidentified.event.event_date} ({delta_days}d)",
+        )
 
-    if m.distinctive_features and u.distinctive_features:
-        m_text = " ".join(m.distinctive_features)
-        u_text = " ".join(u.distinctive_features)
-        s = _word_overlap_score(m_text, u_text)
-        overlap = set(m_text.lower().split()) & set(u_text.lower().split())
-        add("distinctive_features", s, f"shared terms: {sorted(overlap) or 'none'}")
+    # Distinctive features are free text and absence of a mention isn't a
+    # contradiction, so shared rare terms only ever add evidence.
+    m_feat, u_feat = feature_tokens(m.distinctive_features), feature_tokens(u.distinctive_features)
+    if m_feat and u_feat:
+        shared = m_feat & u_feat
+        ev = max(0.0, bits(RELIABILITY["distinctive_features"], min(model.feature_p(t) for t in shared))) if shared else 0.0
+        if shared:
+            add("distinctive_features", _word_overlap_score(" ".join(m.distinctive_features), " ".join(u.distinctive_features)),
+                ev, f"shared terms: {sorted(shared)}")
 
-    # Normalize by weight actually used, so missing data doesn't silently
-    # drag the score down — a pair with several fields filled in and full
-    # agreement should score close to 1.0, not be capped by weight coverage.
-    # But normalization alone isn't enough: sex/race are low-cardinality
-    # fields (2 sexes, a handful of race categories) that coincide often
-    # on their own. A pair where those are the *only* evidence (e.g. a
-    # missing-person record whose detail page hasn't been enriched yet,
-    # so age/height/weight/date are all still unknown) must not score as
-    # if it had been checked against the discriminating fields and
-    # passed — it simply hasn't been checked.
-    #
-    # One discriminating field isn't enough either — found via two real
-    # false-positive matches flagged by a human reviewer on 2026-12-09,
-    # both scoring 1.00 on sex/weight/race/hair/eye alone with a single
-    # coincidental exact-weight match (130lb and 190lb — common round
-    # numbers, not meaningfully distinguishing) as their only age/height/
-    # weight/date evidence. Both were later confirmed impossible by
-    # chronology the reviewer could see on the source sites (a missing
-    # person reported missing *after* the unidentified remains were
-    # found) that this project doesn't reliably capture as structured
-    # data to check automatically. Requiring at least two independent
-    # discriminating fields — not sex/race/hair/eye agreeing alongside a
-    # single common number — is a blunter instrument than fixing the
-    # chronology check directly, but doesn't depend on data this project
-    # doesn't consistently have, and both false positives disappear
-    # under it; see test_a_single_coincidental_weight_match_does_not_
-    # produce_a_high_score in tests/test_scoring.py for a reconstruction
-    # of one of them.
-    discriminating_fields = {"age", "height", "weight", "date"}
-    discriminating_evidence_count = sum(1 for e in explanations if e.field in discriminating_fields)
-    if weight_used <= 0 or discriminating_evidence_count < 2:
-        total = 0.0
-    else:
-        total = weighted_sum / weight_used
+    return result(posterior(total_bits, model))
 
-    return MatchResult(missing, unidentified, total, explanations)
+
+def posterior(evidence_bits: float, model: PopulationModel) -> float:
+    """Logistic of (prior + evidence) log2-odds: P(same person | evidence)."""
+    z = (model.prior_bits + evidence_bits) * math.log(2)
+    return 1.0 / (1.0 + math.exp(-z)) if z > -700 else 0.0
