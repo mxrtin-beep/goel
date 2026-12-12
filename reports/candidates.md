@@ -1,15 +1,15 @@
 # Goel candidate review report
 
-Generated: 2026-12-11
+Generated: 2026-12-12
 
 **These are unverified, AI-generated leads for human review only.**
 They are not identifications. Do not contact families or make public
 claims based on this report. Verified matches must go through NamUs,
 the relevant medical examiner/coroner, or law enforcement.
 
-33 candidate pair(s) above threshold.
+32 candidate pair(s) above threshold.
 
-## Candidate 1: score 0.98 (+18.6 bits of evidence)
+## Candidate 1: score 0.99 (+18.7 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:26-07782` — https://oag.ca.gov/missing/person/alain-fang
 - **Unidentified person**: `ca_doj_unidentified:2026-13873` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -20,8 +20,8 @@ the relevant medical examiner/coroner, or law enforcement.
 - age: +4.7 bits — age 10-10 vs 8-12
 - height: +5.5 bits — height 51-51in vs 51-57in
 - weight: +4.0 bits — weight 80-80lb vs 60-80lb
-- hair_color: -1.4 bits — Black vs Dark Brown
-- date: +4.5 bits — 2025-01-09 vs 2026-01-01 (357d)
+- hair_color: -1.5 bits — Black vs Dark Brown
+- date: +4.6 bits — 2025-01-09 vs 2026-01-01 (357d)
 
 **Missing person narrative:** Reported missing to Chino Police Department.
 
@@ -40,7 +40,7 @@ the relevant medical examiner/coroner, or law enforcement.
 - age: +4.5 bits — age 8-8 vs 8-12
 - height: +5.5 bits — height 53-53in vs 51-57in
 - weight: +3.4 bits — weight 85-85lb vs 60-80lb
-- hair_color: -1.4 bits — Black vs Dark Brown
+- hair_color: -1.5 bits — Black vs Dark Brown
 - date: +4.9 bits — 2025-08-02 vs 2026-01-01 (152d)
 
 **Missing person narrative:** Reported missing to Selma Police Department.
@@ -60,7 +60,7 @@ the relevant medical examiner/coroner, or law enforcement.
 - age: +4.6 bits — age 11-11 vs 8-12
 - height: +4.6 bits — height 56-56in vs 51-57in
 - weight: +4.1 bits — weight 65-65lb vs 60-80lb
-- hair_color: -1.4 bits — Blonde vs Dark Brown
+- hair_color: -1.5 bits — Blonde vs Dark Brown
 - date: +0.4 bits — 1999-01-02 vs 2026-01-01 (9861d)
 - distinctive_features: +3.6 bits — shared terms: ['clothing', 'red', 'sleeve', 'white', 'with']
 
@@ -94,6 +94,29 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ## Candidate 5: score 0.93 (+16.4 bits of evidence)
 
+- **Missing person**: `ca_doj_missing:DR1005446` — https://oag.ca.gov/missing/person/johnnie-joe-herrera
+- **Unidentified person**: `orange_county_unidentified:77-04646-KR` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does/77
+
+**Why this was flagged:**
+
+- sex: +0.7 bits — male vs male
+- age: +2.3 bits — age 20-20 vs 20-20
+- height: +1.3 bits — height 66-66in vs 68-68in
+- weight: +1.4 bits — weight 137-137lb vs 137-137lb
+- race_ethnicity: +1.8 bits — Hispanic vs HISPANIC
+- hair_color: +1.3 bits — Black vs BLACK
+- eye_color: +0.4 bits — Brown vs BROWN
+- date: +3.2 bits — 1971-08-27 vs 1977-11-21 (2278d)
+- distinctive_features: +4.1 bits — shared terms: ['has', 'scars', 'shirt', 'tattoos', 'white']
+
+**Missing person narrative:** Reported missing to Oxnard Police Department.
+
+**Unidentified person narrative:** ACCIDENT - TRAFFIC
+
+---
+
+## Candidate 6: score 0.93 (+16.4 bits of evidence)
+
 - **Missing person**: `ca_doj_missing:89-0045302` — https://oag.ca.gov/missing/person/santos-andrade
 - **Unidentified person**: `orange_county_unidentified:89-02247-SU` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does/89
 
@@ -115,29 +138,6 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 6: score 0.93 (+16.3 bits of evidence)
-
-- **Missing person**: `ca_doj_missing:DR1005446` — https://oag.ca.gov/missing/person/johnnie-joe-herrera
-- **Unidentified person**: `orange_county_unidentified:77-04646-KR` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does/77
-
-**Why this was flagged:**
-
-- sex: +0.7 bits — male vs male
-- age: +2.3 bits — age 20-20 vs 20-20
-- height: +1.3 bits — height 66-66in vs 68-68in
-- weight: +1.4 bits — weight 137-137lb vs 137-137lb
-- race_ethnicity: +1.8 bits — Hispanic vs HISPANIC
-- hair_color: +1.3 bits — Black vs BLACK
-- eye_color: +0.4 bits — Brown vs BROWN
-- date: +3.2 bits — 1971-08-27 vs 1977-11-21 (2278d)
-- distinctive_features: +4.0 bits — shared terms: ['has', 'scars', 'shirt', 'tattoos', 'white']
-
-**Missing person narrative:** Reported missing to Oxnard Police Department.
-
-**Unidentified person narrative:** ACCIDENT - TRAFFIC
-
----
-
 ## Candidate 7: score 0.89 (+15.6 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:22R007279` — https://oag.ca.gov/missing/person/steven-clyde-gantt
@@ -152,7 +152,7 @@ the relevant medical examiner/coroner, or law enforcement.
 - hair_color: +3.1 bits — Gray vs Gray (5&#34; long)
 - eye_color: +0.4 bits — Brown vs Brown
 - date: +4.9 bits — 2021-12-21 vs 2022-08-18 (240d)
-- distinctive_features: +3.8 bits — shared terms: ['beard', 'clothing', 'marks', 'other', 'scars', 'tattoos']
+- distinctive_features: +3.7 bits — shared terms: ['beard', 'clothing', 'marks', 'other', 'scars', 'tattoos']
 
 **Missing person narrative:** Reported missing to Redding Police Department.
 
@@ -182,7 +182,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 9: score 0.86 (+15.3 bits of evidence)
+## Candidate 9: score 0.87 (+15.4 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:S79-16822` — https://oag.ca.gov/missing/person/tara-lossett-cossey
 - **Unidentified person**: `ca_doj_unidentified:2026-13873` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -193,9 +193,9 @@ the relevant medical examiner/coroner, or law enforcement.
 - age: +4.4 bits — age 12-12 vs 8-12
 - height: +3.9 bits — height 59-59in vs 51-57in
 - weight: +4.1 bits — weight 65-65lb vs 60-80lb
-- hair_color: -1.4 bits — Black vs Dark Brown
+- hair_color: -1.5 bits — Black vs Dark Brown
 - date: -0.5 bits — 1979-06-10 vs 2026-01-01 (17007d)
-- distinctive_features: +3.4 bits — shared terms: ['and', 'clothing', 'top']
+- distinctive_features: +3.5 bits — shared terms: ['and', 'clothing', 'top']
 
 **Missing person narrative:** Reported missing to Contra Costa County Sheriffs Department.
 
@@ -232,7 +232,7 @@ the relevant medical examiner/coroner, or law enforcement.
 **Why this was flagged:**
 
 - sex: +0.7 bits — male vs male
-- age: +3.9 bits — age 65-65 vs 65-65
+- age: +4.0 bits — age 65-65 vs 65-65
 - weight: +1.9 bits — weight 170-170lb vs 180-180lb
 - race_ethnicity: +0.7 bits — White vs White
 - hair_color: +3.1 bits — Gray vs Gray (5&#34; long)
@@ -269,7 +269,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 13: score 0.84 (+15.1 bits of evidence)
+## Candidate 13: score 0.85 (+15.1 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:006-00105-3100-400` — https://oag.ca.gov/missing/person/brenda-howell
 - **Unidentified person**: `ca_doj_unidentified:2026-13873` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -345,7 +345,7 @@ the relevant medical examiner/coroner, or law enforcement.
 - height: +2.4 bits — height 72-72in vs 73-73in
 - weight: +1.3 bits — weight 165-165lb vs 165-165lb
 - race_ethnicity: +0.7 bits — White vs White
-- hair_color: -1.4 bits — Blonde vs Brown
+- hair_color: -1.5 bits — Blonde vs Brown
 - date: +4.9 bits — 1976-11-19 vs 1977-02-06 (79d)
 - distinctive_features: +4.1 bits — shared terms: ['and', 'beard', 'other', 'short']
 
@@ -355,7 +355,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 17: score 0.82 (+14.8 bits of evidence)
+## Candidate 17: score 0.83 (+14.9 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:NDM10088` — https://oag.ca.gov/missing/person/barbara-louise-cotton
 - **Unidentified person**: `orange_county_unidentified:86-02061-KG` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/jane-does-6
@@ -363,8 +363,8 @@ the relevant medical examiner/coroner, or law enforcement.
 **Why this was flagged:**
 
 - sex: +1.4 bits — female vs female
-- age: +4.1 bits — age 14-14 vs 13-13
-- height: +2.5 bits — height 60-60in vs 62-62in
+- age: +4.2 bits — age 14-14 vs 13-13
+- height: +2.4 bits — height 60-60in vs 62-62in
 - weight: +2.5 bits — weight 100-100lb vs 100-100lb
 - race_ethnicity: -2.7 bits — White vs CAUCASIAN or ASIAN
 - date: +2.4 bits — 1981-04-11 vs 1986-04-24 (1839d)
@@ -407,7 +407,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 - sex: +1.4 bits — female vs female
 - age: +3.1 bits — age 45-45 vs 33-46
-- height: +2.0 bits — height 63-63in vs 61-61in
+- height: +1.9 bits — height 63-63in vs 61-61in
 - race_ethnicity: +0.7 bits — White vs European descent
 - date: +4.8 bits — 2011-11-10 vs 2012-11-16 (372d)
 - distinctive_features: +2.7 bits — shared terms: ['clothing', 'red']
@@ -429,7 +429,7 @@ the relevant medical examiner/coroner, or law enforcement.
 - age: +5.0 bits — age 4-4 vs 6-6
 - weight: +4.3 bits — weight 51-51lb vs 53-53lb
 - race_ethnicity: +0.7 bits — White vs White
-- hair_color: -1.4 bits — Blonde vs Brown
+- hair_color: -1.5 bits — Blonde vs Brown
 - date: +0.8 bits — 1991-03-24 vs 2010-10-11 (7141d)
 - distinctive_features: +4.6 bits — shared terms: ['blue', 'clothing', 'colored', 'multi', 'pants', 'shirt', 'white', 'with']
 
@@ -440,6 +440,29 @@ the relevant medical examiner/coroner, or law enforcement.
 ---
 
 ## Candidate 21: score 0.81 (+14.7 bits of evidence)
+
+- **Missing person**: `ca_doj_missing:81-1232234` — https://oag.ca.gov/missing/person/mae-w-gebhard
+- **Unidentified person**: `orange_county_unidentified:82-00411 KG` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/jane-does/82
+
+**Why this was flagged:**
+
+- sex: +1.4 bits — female vs female
+- age: +4.0 bits — age 65-65 vs 55-65
+- height: +1.4 bits — height 63-63in vs 65-65in
+- weight: +2.6 bits — weight 104-104lb vs 95-95lb
+- race_ethnicity: +0.7 bits — White vs Caucasian
+- hair_color: -1.5 bits — Brown vs Red-Blond
+- eye_color: -1.9 bits — Gray vs Blue
+- date: +4.7 bits — 1981-02-24 vs 1982-01-30 (340d)
+- distinctive_features: +3.2 bits — shared terms: ['blue', 'sweater']
+
+**Missing person narrative:** Reported missing to San Francisco Police Department.
+
+**Unidentified person narrative:** Accident
+
+---
+
+## Candidate 22: score 0.81 (+14.7 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:78-250777` — https://oag.ca.gov/missing/person/lloyd-farrar
 - **Unidentified person**: `orange_county_unidentified:88-06079-SU` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does-3
@@ -461,30 +484,28 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 22: score 0.81 (+14.7 bits of evidence)
+## Candidate 23: score 0.81 (+14.7 bits of evidence)
 
-- **Missing person**: `ca_doj_missing:81-1232234` — https://oag.ca.gov/missing/person/mae-w-gebhard
-- **Unidentified person**: `orange_county_unidentified:82-00411 KG` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/jane-does/82
+- **Missing person**: `ca_doj_missing:25-12272` — https://oag.ca.gov/missing/person/guadalupe-espino
+- **Unidentified person**: `ca_doj_unidentified:2026-13873` — https://oag.ca.gov/missing/featured-unidentified-persons
 
 **Why this was flagged:**
 
 - sex: +1.4 bits — female vs female
-- age: +3.9 bits — age 65-65 vs 55-65
-- height: +1.4 bits — height 63-63in vs 65-65in
-- weight: +2.6 bits — weight 104-104lb vs 95-95lb
-- race_ethnicity: +0.7 bits — White vs Caucasian
-- hair_color: -1.4 bits — Brown vs Red-Blond
-- eye_color: -1.9 bits — Gray vs Blue
-- date: +4.7 bits — 1981-02-24 vs 1982-01-30 (340d)
-- distinctive_features: +3.2 bits — shared terms: ['blue', 'sweater']
+- age: +4.4 bits — age 12-12 vs 8-12
+- height: +4.0 bits — height 58-58in vs 51-57in
+- weight: -2.2 bits — weight 100-100lb vs 60-80lb
+- hair_color: +0.7 bits — Brown vs Dark Brown
+- date: +4.9 bits — 2025-12-21 vs 2026-01-01 (11d)
+- distinctive_features: +1.4 bits — shared terms: ['and', 'black', 'clothing', 'pants']
 
-**Missing person narrative:** Reported missing to San Francisco Police Department.
+**Missing person narrative:** Reported missing to Richmond Police Department.
 
-**Unidentified person narrative:** Accident
+**Unidentified person narrative:** Remains were discovered on September 1, 2026, floating in the Dominguez Channel near the Victoria Golf Course in Carson, Los Angeles County.
 
 ---
 
-## Candidate 23: score 0.80 (+14.7 bits of evidence)
+## Candidate 24: score 0.80 (+14.6 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:74001754` — https://oag.ca.gov/missing/person/martin-christopher-austin
 - **Unidentified person**: `sacramento_unidentified:77-00217` — https://coroner.saccounty.gov/content/cor/us/en/unidentified-deceased-persons/case-77-00217-unidentified-deceased-person.html
@@ -503,27 +524,6 @@ the relevant medical examiner/coroner, or law enforcement.
 **Missing person narrative:** Reported missing to Fairfield Police Department.
 
 **Unidentified person narrative:** The victim was found in the Sacramento River along the Garden Highway near Power Line Road.
-
----
-
-## Candidate 24: score 0.80 (+14.6 bits of evidence)
-
-- **Missing person**: `ca_doj_missing:25-12272` — https://oag.ca.gov/missing/person/guadalupe-espino
-- **Unidentified person**: `ca_doj_unidentified:2026-13873` — https://oag.ca.gov/missing/featured-unidentified-persons
-
-**Why this was flagged:**
-
-- sex: +1.4 bits — female vs female
-- age: +4.4 bits — age 12-12 vs 8-12
-- height: +4.0 bits — height 58-58in vs 51-57in
-- weight: -2.2 bits — weight 100-100lb vs 60-80lb
-- hair_color: +0.7 bits — Brown vs Dark Brown
-- date: +4.9 bits — 2025-12-21 vs 2026-01-01 (11d)
-- distinctive_features: +1.4 bits — shared terms: ['and', 'black', 'clothing', 'pants']
-
-**Missing person narrative:** Reported missing to Richmond Police Department.
-
-**Unidentified person narrative:** Remains were discovered on September 1, 2026, floating in the Dominguez Channel near the Victoria Golf Course in Carson, Los Angeles County.
 
 ---
 
@@ -548,7 +548,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 26: score 0.73 (+14.0 bits of evidence)
+## Candidate 26: score 0.73 (+14.1 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:601260693 AKA: Christina Medrano, Tina Medrano` — https://oag.ca.gov/missing/person/christina-medrano-huggins
 - **Unidentified person**: `orange_county_unidentified:06-00704-KI` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/jane-does/06
@@ -557,10 +557,10 @@ the relevant medical examiner/coroner, or law enforcement.
 
 - sex: +1.4 bits — female vs female
 - age: +2.0 bits — age 32-32 vs 20-30
-- height: +2.0 bits — height 61-61in vs 62-62in
+- height: +1.9 bits — height 61-61in vs 62-62in
 - weight: +2.7 bits — weight 98-98lb vs 113-113lb
 - race_ethnicity: +1.8 bits — Hispanic vs Hispanic
-- hair_color: -1.4 bits — Brown vs Black
+- hair_color: -1.5 bits — Brown vs Black
 - eye_color: +0.4 bits — Brown vs Brown
 - date: +1.7 bits — 1994-08-29 vs 2006-01-31 (4173d)
 - distinctive_features: +3.5 bits — shared terms: ['and', 'forearm', 'left', 'scar', 'tattoo', 'tattoos', 'the']
@@ -592,7 +592,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 28: score 0.70 (+13.8 bits of evidence)
+## Candidate 28: score 0.70 (+13.9 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:769880` — https://oag.ca.gov/missing/person/lisa-dickinson
 - **Unidentified person**: `ca_doj_unidentified:2026-13873` — https://oag.ca.gov/missing/featured-unidentified-persons
@@ -603,7 +603,7 @@ the relevant medical examiner/coroner, or law enforcement.
 - age: +4.9 bits — age 9-9 vs 8-12
 - height: +4.0 bits — height 58-58in vs 51-57in
 - weight: +4.0 bits — weight 80-80lb vs 60-80lb
-- hair_color: -1.4 bits — Blonde vs Dark Brown
+- hair_color: -1.5 bits — Blonde vs Dark Brown
 - date: -0.6 bits — 1976-09-05 vs 2026-01-01 (18015d)
 - distinctive_features: +1.6 bits — shared terms: ['clothing', 'white', 'with']
 
@@ -634,7 +634,7 @@ the relevant medical examiner/coroner, or law enforcement.
 
 ---
 
-## Candidate 30: score 0.67 (+13.7 bits of evidence)
+## Candidate 30: score 0.67 (+13.6 bits of evidence)
 
 - **Missing person**: `ca_doj_missing:13-589 AKA: Jacqueline Ann Brandon, Lynn Gasperian` — https://oag.ca.gov/missing/person/jacqueline-ann-gasperian
 - **Unidentified person**: `orange_county_unidentified:82-00411 KG` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/jane-does/82
@@ -697,25 +697,5 @@ the relevant medical examiner/coroner, or law enforcement.
 **Missing person narrative:** Reported missing to Oakland Police Department.
 
 **Unidentified person narrative:** Remains were discovered on April 11, 1976 off Lopez Canyon Road in San Fernando, Los Angeles County
-
----
-
-## Candidate 33: score 0.65 (+13.5 bits of evidence)
-
-- **Missing person**: `ca_doj_missing:916192 AKA: Jaime Rodrigo Daza` — https://oag.ca.gov/missing/person/jaime-r-daza
-- **Unidentified person**: `orange_county_unidentified:96-00192-WU` — https://www.ocsheriff.gov/commands-divisions/investigations-special-operations-command/coroner/unidentified-dead/john-does-11
-
-**Why this was flagged:**
-
-- sex: +0.7 bits — male vs male
-- age: +2.1 bits — age 30-30 vs 22-35
-- weight: +1.5 bits — weight 125-125lb vs 137-137lb
-- race_ethnicity: +1.8 bits — Hispanic vs Hispanic
-- hair_color: +1.3 bits — Black vs Black HEIGHT. Inches: 63
-- eye_color: +0.4 bits — Brown vs Brown
-- date: +2.2 bits — 1990-06-10 vs 1996-01-07 (2037d)
-- distinctive_features: +3.6 bits — shared terms: ['lower', 'scars', 'tattoos']
-
-**Missing person narrative:** Reported missing to Fullerton Police Department.
 
 ---
